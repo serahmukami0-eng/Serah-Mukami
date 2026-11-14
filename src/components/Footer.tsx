@@ -1,7 +1,14 @@
 import React from 'react';
-import { ArrowUp, Heart, Shield } from 'lucide-react';
+import { ArrowUp, Shield, QrCode } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onOpenQrModal?: () => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onOpenQrModal }) => {
+  const { t } = useLanguage();
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -23,32 +30,32 @@ export const Footer: React.FC = () => {
               </span>
             </div>
             <p className="text-xs text-slate-300">
-              Business Information Technology Student | Kabarak University
+              {t.footer.studentTitle}
             </p>
           </div>
 
           {/* Quick Nav Links */}
           <div className="flex flex-wrap items-center gap-6 text-xs font-medium text-slate-300">
             <a href="#home" className="hover:text-white transition-colors">
-              Home
+              {t.nav.home}
             </a>
             <a href="#about" className="hover:text-white transition-colors">
-              About
+              {t.nav.about}
             </a>
             <a href="#skills" className="hover:text-white transition-colors">
-              Skills
+              {t.nav.skills}
             </a>
             <a href="#projects" className="hover:text-white transition-colors">
-              Projects
+              {t.nav.projects}
             </a>
             <a href="#education" className="hover:text-white transition-colors">
-              Education
+              {t.nav.education}
             </a>
             <a href="#attachment" className="hover:text-white transition-colors">
-              Attachment
+              {t.nav.attachment}
             </a>
             <a href="#contact" className="hover:text-white transition-colors">
-              Contact
+              {t.nav.contact}
             </a>
           </div>
 
@@ -57,7 +64,7 @@ export const Footer: React.FC = () => {
             onClick={scrollToTop}
             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition-colors shadow-sm"
           >
-            <span>Back to Top</span>
+            <span>{t.footer.backToTop}</span>
             <ArrowUp className="w-3.5 h-3.5 text-[#D4AF37]" />
           </button>
 
@@ -65,11 +72,21 @@ export const Footer: React.FC = () => {
 
         {/* Bottom copyright and disclaimer */}
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
-          <p>© 2026 Serah Mukami. All rights reserved.</p>
+          <p>© 2026 Serah Mukami. {t.footer.rights}</p>
           <div className="flex items-center gap-4 text-[11px] text-slate-400">
+            {onOpenQrModal && (
+              <button
+                type="button"
+                onClick={onOpenQrModal}
+                className="flex items-center gap-1.5 text-slate-300 hover:text-[#D4AF37] transition-colors font-medium"
+              >
+                <QrCode className="w-3.5 h-3.5 text-[#D4AF37]" />
+                <span>{t.qr.footerButton}</span>
+              </button>
+            )}
             <span className="flex items-center gap-1">
               <Shield className="w-3 h-3 text-[#D4AF37]" />
-              <span>Verified Academic Portfolio · Kabarak University DBIT</span>
+              <span>{t.footer.verifiedBadge}</span>
             </span>
           </div>
         </div>

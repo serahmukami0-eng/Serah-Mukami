@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { CERTIFICATES_DATA } from '../data/portfolioData';
 import { CertificateItem } from '../types';
-import { Award, PlusCircle, CheckCircle, Clock, ExternalLink, Edit2, ShieldAlert } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { Award, PlusCircle, Clock, Edit2, ShieldAlert } from 'lucide-react';
 
 export const Certificates: React.FC = () => {
+  const { language, t } = useLanguage();
   const [certificates, setCertificates] = useState<CertificateItem[]>(CERTIFICATES_DATA);
   const [selectedCert, setSelectedCert] = useState<CertificateItem | null>(null);
   const [showAddModal, setShowAddModal] = useState(false);
@@ -57,6 +59,36 @@ export const Certificates: React.FC = () => {
     setShowAddModal(true);
   };
 
+  const getLocalizedCertTitle = (cert: CertificateItem) => {
+    if (language !== 'sw') return cert.title;
+    switch (cert.id) {
+      case 'cert-1':
+        return 'Cheti / Kozi 1';
+      case 'cert-2':
+        return 'Cheti / Kozi 2';
+      case 'cert-3':
+        return 'Cheti / Kozi 3';
+      case 'cert-4':
+        return 'Warsha / Mafunzo ya Vitendo';
+      default:
+        return cert.title;
+    }
+  };
+
+  const getLocalizedStatus = (status: 'Placeholder' | 'In Progress' | 'Completed') => {
+    if (language !== 'sw') return status;
+    switch (status) {
+      case 'Completed':
+        return 'Kimekamilika';
+      case 'In Progress':
+        return 'Inaendelea';
+      case 'Placeholder':
+        return 'Nafasi Iliyohifadhiwa';
+      default:
+        return status;
+    }
+  };
+
   return (
     <section id="certificates" className="py-20 bg-white border-b border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -65,13 +97,13 @@ export const Certificates: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 text-left">
           <div className="max-w-3xl">
             <p className="text-xs font-bold tracking-widest text-[#C59B27] uppercase mb-2">
-              Continuous Learning
+              {t.certificates.subtitle}
             </p>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B192C] tracking-tight">
-              Certificates & Professional Development
+              {t.certificates.title}
             </h2>
             <p className="mt-3 text-base text-slate-600">
-              Structured placeholders for professional certifications, vendor credentials, and technical workshops underway alongside Kabarak University DBIT coursework.
+              {t.certificates.description}
             </p>
             <div className="h-1 w-16 bg-[#D4AF37] mt-3 rounded-full" />
           </div>
@@ -88,7 +120,7 @@ export const Certificates: React.FC = () => {
             className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0B192C] hover:bg-[#1E3E62] rounded-lg transition-colors shrink-0 self-start md:self-end shadow-sm no-print"
           >
             <PlusCircle className="w-4 h-4 text-[#D4AF37]" />
-            <span>Add Certificate</span>
+            <span>{t.certificates.addBtn}</span>
           </button>
         </div>
 
@@ -113,13 +145,13 @@ export const Certificates: React.FC = () => {
                       ? 'bg-blue-50 text-blue-800 border-blue-200'
                       : 'bg-slate-100 text-slate-600 border-slate-200'
                   }`}>
-                    {cert.status}
+                    {getLocalizedStatus(cert.status)}
                   </span>
                 </div>
 
                 {/* Title */}
                 <h3 className="text-base font-bold text-slate-900 group-hover:text-[#0B192C] transition-colors mb-1">
-                  {cert.title}
+                  {getLocalizedCertTitle(cert)}
                 </h3>
 
                 {/* Category & Issuer */}
@@ -143,7 +175,7 @@ export const Certificates: React.FC = () => {
                   className="inline-flex items-center gap-1 text-[#0B192C] font-semibold hover:text-[#C59B27] transition-colors no-print"
                 >
                   <Edit2 className="w-3.5 h-3.5" />
-                  <span>Update</span>
+                  <span>{t.certificates.updateBtn}</span>
                 </button>
               </div>
 
@@ -155,8 +187,8 @@ export const Certificates: React.FC = () => {
         <div className="mt-12 p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-3 text-left">
           <ShieldAlert className="w-5 h-5 text-slate-400 shrink-0" />
           <div className="text-xs text-slate-600">
-            <span className="font-semibold text-slate-800">Verified Credentials Policy: </span>
-            In adherence to professional academic standards, certificates and courses are presented as placeholders until accredited verification documents are submitted.
+            <span className="font-semibold text-slate-800">{t.certificates.policyTitle}: </span>
+            {t.certificates.policyDesc}
           </div>
         </div>
 
@@ -167,65 +199,67 @@ export const Certificates: React.FC = () => {
         <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 text-left no-print">
           <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
             <h3 className="text-lg font-bold text-slate-900 mb-1">
-              {selectedCert ? 'Edit Certificate Entry' : 'Add Certificate / Course'}
+              {selectedCert 
+                ? (language === 'en' ? 'Edit Certificate Entry' : 'Badilisha Cheti / Kozi')
+                : (language === 'en' ? 'Add Certificate / Course' : 'Ongeza Cheti / Kozi')}
             </h3>
             <p className="text-xs text-slate-500 mb-4">
-              Enter course or workshop details to update your portfolio.
+              {language === 'en' ? 'Enter course or workshop details to update your portfolio.' : 'Ingiza maelezo ya kozi au warsha ili kusasisha wasifu wako.'}
             </p>
 
             <form onSubmit={handleSaveCertificate} className="space-y-4">
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Certificate / Course Title *
+                  {language === 'en' ? 'Certificate / Course Title *' : 'Jina la Cheti au Kozi *'}
                 </label>
                 <input
                   type="text"
                   required
                   value={certTitle}
                   onChange={(e) => setCertTitle(e.target.value)}
-                  placeholder="e.g. Cisco CCNA: Introduction to Networks"
+                  placeholder="e.g. Cisco CCNA / Database Fundamentals"
                   className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0B192C]"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Issuing Organization / Academy
+                  {language === 'en' ? 'Issuing Organization' : 'Shirika Linalotoa'}
                 </label>
                 <input
                   type="text"
                   value={certIssuer}
                   onChange={(e) => setCertIssuer(e.target.value)}
-                  placeholder="e.g. Cisco Networking Academy / Microsoft Learn"
+                  placeholder="e.g. Microsoft, Cisco, Google, Kabarak"
                   className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0B192C]"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Domain Category
+                  {language === 'en' ? 'Category / Focus' : 'Kitengo'}
                 </label>
                 <input
                   type="text"
                   value={certCategory}
                   onChange={(e) => setCertCategory(e.target.value)}
-                  placeholder="e.g. Networking, SQL, Business IT"
+                  placeholder="e.g. Database Administration, Networking"
                   className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0B192C]"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Status
+                  {language === 'en' ? 'Status' : 'Hali'}
                 </label>
                 <select
                   value={certStatus}
                   onChange={(e) => setCertStatus(e.target.value as any)}
                   className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0B192C]"
                 >
-                  <option value="In Progress">In Progress</option>
-                  <option value="Completed">Completed</option>
-                  <option value="Placeholder">Placeholder</option>
+                  <option value="In Progress">{language === 'en' ? 'In Progress' : 'Inaendelea'}</option>
+                  <option value="Completed">{language === 'en' ? 'Completed' : 'Kimekamilika'}</option>
+                  <option value="Placeholder">{language === 'en' ? 'Placeholder' : 'Nafasi Iliyohifadhiwa'}</option>
                 </select>
               </div>
 
@@ -235,13 +269,13 @@ export const Certificates: React.FC = () => {
                   onClick={() => setShowAddModal(false)}
                   className="px-3 py-1.5 text-xs text-slate-600 hover:text-slate-800"
                 >
-                  Cancel
+                  {language === 'en' ? 'Cancel' : 'Ghairi'}
                 </button>
                 <button
                   type="submit"
                   className="px-4 py-2 text-xs font-bold text-white bg-[#0B192C] hover:bg-[#1E3E62] rounded-lg shadow-sm"
                 >
-                  Save Credential
+                  {language === 'en' ? 'Save Entry' : 'Hifadhi Cheti'}
                 </button>
               </div>
             </form>

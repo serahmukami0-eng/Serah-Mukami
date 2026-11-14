@@ -1,18 +1,23 @@
 import React, { useRef } from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import { ArrowDown, Download, Briefcase, Camera, CheckCircle2 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { ArrowDown, Download, Briefcase, Camera, CheckCircle2, QrCode } from 'lucide-react';
+import { TopSearchBar } from './TopSearchBar';
 
 interface HeroProps {
   onOpenCvModal: () => void;
+  onOpenQrModal?: () => void;
   profileImage: string;
   onUpdateProfileImage: (newUrl: string) => void;
 }
 
 export const Hero: React.FC<HeroProps> = ({
   onOpenCvModal,
+  onOpenQrModal,
   profileImage,
   onUpdateProfileImage,
 }) => {
+  const { language, t } = useLanguage();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -52,39 +57,43 @@ export const Hero: React.FC<HeroProps> = ({
             {/* Status Badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 text-xs font-medium backdrop-blur-sm shadow-sm">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>{PERSONAL_INFO.attachmentStatus}</span>
+              <span>{t.hero.badge}</span>
             </div>
 
             {/* Main Headings */}
             <div className="space-y-3">
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-                Hi, I'm <span className="text-[#D4AF37]">{PERSONAL_INFO.name}</span>
+                {language === 'en' ? (
+                  <>Hi, I'm <span className="text-[#D4AF37]">{PERSONAL_INFO.name}</span></>
+                ) : (
+                  <>Hujambo, naitwa <span className="text-[#D4AF37]">{PERSONAL_INFO.name}</span></>
+                )}
               </h1>
               <p className="text-lg sm:text-xl md:text-2xl font-semibold text-slate-200 text-balance leading-snug">
-                {PERSONAL_INFO.title}
+                {t.hero.role}
               </p>
             </div>
 
             {/* Introduction paragraph verbatim */}
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-              {PERSONAL_INFO.heroIntro}
+              {t.hero.intro}
             </p>
 
             {/* Quick Context Strip */}
             <div className="pt-2 pb-1 flex flex-wrap items-center gap-y-2 gap-x-4 text-xs sm:text-sm text-slate-300 border-t border-slate-700/60">
               <div className="flex items-center gap-1.5">
-                <span className="font-semibold text-white">Institution:</span>
+                <span className="font-semibold text-white">{t.hero.institutionLabel}:</span>
                 <span>Kabarak University</span>
               </div>
               <span className="text-slate-500 hidden sm:inline">·</span>
               <div className="flex items-center gap-1.5">
-                <span className="font-semibold text-white">Program:</span>
+                <span className="font-semibold text-white">{t.hero.programLabel}:</span>
                 <span>Diploma (DBIT)</span>
               </div>
               <span className="text-slate-500 hidden sm:inline">·</span>
               <div className="flex items-center gap-1.5">
-                <span className="font-semibold text-white">Status:</span>
-                <span className="text-amber-300">Final Semester — 2026</span>
+                <span className="font-semibold text-white">{t.hero.statusLabel}:</span>
+                <span className="text-amber-300">{t.hero.statusValue}</span>
               </div>
             </div>
 
@@ -94,7 +103,7 @@ export const Hero: React.FC<HeroProps> = ({
                 onClick={scrollToProjects}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm text-[#0B192C] bg-[#D4AF37] hover:bg-[#C59B27] active:scale-[0.98] transition-all shadow-lg shadow-[#D4AF37]/20 focus:outline-none focus:ring-2 focus:ring-[#D4AF37] focus:ring-offset-2 focus:ring-offset-[#0B192C]"
               >
-                <span>View My Projects</span>
+                <span>{t.hero.viewProjects}</span>
                 <ArrowDown className="w-4 h-4" />
               </button>
 
@@ -103,15 +112,26 @@ export const Hero: React.FC<HeroProps> = ({
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-slate-800/90 hover:bg-slate-700 border border-slate-600 active:scale-[0.98] transition-all shadow-md focus:outline-none focus:ring-2 focus:ring-slate-400"
               >
                 <Download className="w-4 h-4 text-[#D4AF37]" />
-                <span>Download CV</span>
+                <span>{t.hero.downloadCv}</span>
               </button>
+
+              {onOpenQrModal && (
+                <button
+                  onClick={onOpenQrModal}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-bold text-sm text-[#D4AF37] bg-slate-900/90 hover:bg-slate-800 border border-[#D4AF37]/50 hover:border-[#D4AF37] active:scale-[0.98] transition-all shadow-md focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+                  title={language === 'en' ? 'Generate QR code for recruiters & networking' : 'Tengeneza msimbo wa QR wa wasifu'}
+                >
+                  <QrCode className="w-4 h-4 text-[#D4AF37]" />
+                  <span>{t.qr.heroButton}</span>
+                </button>
+              )}
             </div>
 
             {/* Print-only contact info banner */}
             <div className="hidden print:flex flex-wrap items-center gap-4 pt-2 text-xs text-slate-200 border-t border-slate-700/60">
               <span>Email: <strong>{PERSONAL_INFO.email}</strong></span>
               <span>·</span>
-              <span>Institution: <strong>Kabarak University</strong></span>
+              <span>{t.hero.institutionLabel}: <strong>Kabarak University</strong></span>
               <span>·</span>
               <span>Location: <strong>Nakuru, Kenya</strong></span>
             </div>
@@ -119,7 +139,7 @@ export const Hero: React.FC<HeroProps> = ({
             {/* Small reassurance note */}
             <div className="flex items-center gap-2 text-xs text-slate-400 pt-1 no-print">
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-              <span>Prepared for 2027 Industrial Attachment & IT Internship Placements</span>
+              <span>{t.hero.readinessNote}</span>
             </div>
           </div>
 
@@ -161,7 +181,7 @@ export const Hero: React.FC<HeroProps> = ({
                       className="absolute top-3 right-3 p-2 rounded-xl bg-black/60 hover:bg-black/80 text-white text-xs backdrop-blur-sm border border-white/20 transition-all opacity-85 hover:opacity-100 flex items-center gap-1.5 no-print"
                     >
                       <Camera className="w-3.5 h-3.5 text-[#D4AF37]" />
-                      <span className="text-[11px] font-medium hidden sm:inline">Replace Photo</span>
+                      <span className="text-[11px] font-medium hidden sm:inline">{t.hero.replacePhoto}</span>
                     </button>
                     <input
                       ref={fileInputRef}
@@ -176,13 +196,13 @@ export const Hero: React.FC<HeroProps> = ({
                   <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-300">
                     <span className="inline-flex items-center gap-1 text-slate-400">
                       <Briefcase className="w-3.5 h-3.5 text-[#D4AF37]" />
-                      <span>Ready for 2027</span>
+                      <span>{t.hero.readyFor2027}</span>
                     </span>
                     <button
                       onClick={() => fileInputRef.current?.click()}
                       className="text-[11px] text-[#D4AF37] hover:underline no-print"
                     >
-                      Click to upload custom photo
+                      {t.hero.uploadPhotoPrompt}
                     </button>
                   </div>
 
@@ -193,6 +213,12 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
 
         </div>
+
+        {/* Top of Page Interactive Search Bar */}
+        <div className="mt-12 pt-8 border-t border-slate-800/80">
+          <TopSearchBar variant="banner" />
+        </div>
+
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ACADEMIC_EXPERIENCE_DATA } from '../data/portfolioData';
 import { AcademicExperience } from '../types';
+import { useLanguage } from '../context/LanguageContext';
 import { 
   Briefcase, 
   Database, 
@@ -9,29 +10,41 @@ import {
   Network, 
   Building2, 
   CheckCircle2, 
-  Edit3,
-  Calendar,
-  Layers
+  Edit3, 
+  Calendar, 
+  Layers 
 } from 'lucide-react';
 
 export const Experience: React.FC = () => {
+  const { language, t } = useLanguage();
   const [experiences, setExperiences] = useState<AcademicExperience[]>(ACADEMIC_EXPERIENCE_DATA);
   const [editingExp, setEditingExp] = useState<AcademicExperience | null>(null);
 
   const getExperienceIcon = (title: string) => {
-    switch (title.toLowerCase()) {
-      case 'business technology projects':
-        return <Layers className="w-5 h-5 text-indigo-600" />;
-      case 'database & sql practice':
-        return <Database className="w-5 h-5 text-amber-600" />;
-      case 'desktop application development':
-        return <Code2 className="w-5 h-5 text-purple-600" />;
-      case 'microsoft office & business applications':
-        return <FileSpreadsheet className="w-5 h-5 text-emerald-600" />;
-      case 'networking fundamentals':
-        return <Network className="w-5 h-5 text-sky-600" />;
+    const t = title.toLowerCase();
+    if (t.includes('business') || t.includes('biashara')) return <Layers className="w-5 h-5 text-indigo-600" />;
+    if (t.includes('database') || t.includes('sql') || t.includes('kanzidata')) return <Database className="w-5 h-5 text-amber-600" />;
+    if (t.includes('desktop') || t.includes('kompyuta')) return <Code2 className="w-5 h-5 text-purple-600" />;
+    if (t.includes('office') || t.includes('microsoft')) return <FileSpreadsheet className="w-5 h-5 text-emerald-600" />;
+    if (t.includes('network') || t.includes('mitandao')) return <Network className="w-5 h-5 text-sky-600" />;
+    return <Briefcase className="w-5 h-5 text-[#0B192C]" />;
+  };
+
+  const getLocalizedExperienceTitle = (exp: AcademicExperience) => {
+    if (language !== 'sw') return exp.title;
+    switch (exp.id) {
+      case 'exp-biztech':
+        return 'Miradi ya Teknolojia ya Biashara';
+      case 'exp-db':
+        return 'Mazoezi ya Kanzidata na SQL';
+      case 'exp-desktop':
+        return 'Uundaji wa Programu za Kompyuta';
+      case 'exp-office':
+        return 'Microsoft Office na Programu za Kibiashara';
+      case 'exp-network':
+        return 'Misingi ya Mitandao ya Kompyuta';
       default:
-        return <Briefcase className="w-5 h-5 text-[#0B192C]" />;
+        return exp.title;
     }
   };
 
@@ -50,13 +63,13 @@ export const Experience: React.FC = () => {
         {/* Section Header */}
         <div className="max-w-3xl mb-12 text-left">
           <p className="text-xs font-bold tracking-widest text-[#C59B27] uppercase mb-2">
-            Applied Practical Competencies
+            {t.experience.subtitle}
           </p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B192C] tracking-tight">
-            Academic & Project Experience
+            {t.experience.title}
           </h2>
           <p className="mt-3 text-base text-slate-600">
-            Rigorous hands-on laboratory exercises, systems coursework, and business problem simulations undertaken during Diploma studies at Kabarak University.
+            {t.experience.description}
           </p>
           <div className="h-1 w-16 bg-[#D4AF37] mt-3 rounded-full" />
         </div>
@@ -75,7 +88,7 @@ export const Experience: React.FC = () => {
                   </div>
                   <div>
                     <h3 className="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-[#0B192C] transition-colors">
-                      {exp.title}
+                      {getLocalizedExperienceTitle(exp)}
                     </h3>
                     <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mt-0.5">
                       <span className="font-semibold text-slate-700">{exp.focusArea}</span>
@@ -111,7 +124,7 @@ export const Experience: React.FC = () => {
               {/* Key Practical Outcomes */}
               <div className="mt-4 pt-3 border-t border-slate-100">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 mb-2">
-                  Key Coursework Outcomes & Deliverables:
+                  {t.experience.outcomesTitle}
                 </h4>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
                   {exp.outcomes.map((outcome, idx) => (
@@ -127,12 +140,12 @@ export const Experience: React.FC = () => {
               </div>
 
               <div className="mt-4 flex items-center justify-between text-[11px] text-slate-400">
-                <span>Directly transferable to IT helpdesk, database operations, and clerical automation</span>
+                <span>{t.experience.transferableNote}</span>
                 <button
                   onClick={() => setEditingExp(exp)}
                   className="text-xs text-[#0B192C] font-semibold hover:underline no-print"
                 >
-                  Edit details
+                  {t.experience.editPrompt}
                 </button>
               </div>
 
@@ -147,15 +160,17 @@ export const Experience: React.FC = () => {
         <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 text-left no-print">
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200">
             <h3 className="text-lg font-bold text-slate-900 mb-1">
-              Edit Experience: {editingExp.title}
+              {language === 'en' ? 'Edit Experience' : 'Badilisha Uzoefu'}: {editingExp.title}
             </h3>
             <p className="text-xs text-slate-500 mb-4">
-              Personalize lab achievements or coursework milestones.
+              {language === 'en' ? 'Personalize lab achievements or coursework milestones.' : 'Weka mafanikio yako binafsi ya maabara au kozi.'}
             </p>
 
             <form onSubmit={handleSaveEdit} className="space-y-3">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Focus Area</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  {language === 'en' ? 'Focus Area' : 'Eneo la Mkazo'}
+                </label>
                 <input
                   type="text"
                   value={editingExp.focusArea}
@@ -165,43 +180,13 @@ export const Experience: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Description</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  {language === 'en' ? 'Description' : 'Maelezo'}
+                </label>
                 <textarea
                   rows={3}
                   value={editingExp.description}
                   onChange={(e) => setEditingExp({ ...editingExp, description: e.target.value })}
-                  className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0B192C]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Deliverable 1
-                </label>
-                <input
-                  type="text"
-                  value={editingExp.outcomes[0] || ''}
-                  onChange={(e) => {
-                    const newOut = [...editingExp.outcomes];
-                    newOut[0] = e.target.value;
-                    setEditingExp({ ...editingExp, outcomes: newOut });
-                  }}
-                  className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0B192C]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Deliverable 2
-                </label>
-                <input
-                  type="text"
-                  value={editingExp.outcomes[1] || ''}
-                  onChange={(e) => {
-                    const newOut = [...editingExp.outcomes];
-                    newOut[1] = e.target.value;
-                    setEditingExp({ ...editingExp, outcomes: newOut });
-                  }}
                   className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0B192C]"
                 />
               </div>
@@ -212,13 +197,13 @@ export const Experience: React.FC = () => {
                   onClick={() => setEditingExp(null)}
                   className="px-3 py-1.5 text-xs text-slate-600 hover:text-slate-800"
                 >
-                  Cancel
+                  {language === 'en' ? 'Cancel' : 'Ghairi'}
                 </button>
                 <button
                   type="submit"
                   className="px-4 py-2 text-xs font-bold text-white bg-[#0B192C] hover:bg-[#1E3E62] rounded-lg shadow-sm"
                 >
-                  Save Changes
+                  {language === 'en' ? 'Save Changes' : 'Hifadhi Mabadiliko'}
                 </button>
               </div>
             </form>

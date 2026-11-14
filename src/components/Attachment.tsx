@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ATTACHMENT_DATA } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 import { 
   Briefcase, 
   ArrowRight, 
@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 
 export const Attachment: React.FC = () => {
+  const { language, t } = useLanguage();
   const [isPlaced, setIsPlaced] = useState(false);
   const [attachmentDetails, setAttachmentDetails] = useState({
     organization: "Seeking Placement (Kenya)",
@@ -43,10 +44,10 @@ export const Attachment: React.FC = () => {
         {/* Section Header */}
         <div className="max-w-3xl mb-12 text-left">
           <p className="text-xs font-bold tracking-widest text-[#C59B27] uppercase mb-2">
-            Industry Engagement
+            {t.attachment.subtitle}
           </p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B192C] tracking-tight">
-            Industrial Attachment
+            {t.attachment.title}
           </h2>
           <div className="h-1 w-16 bg-[#D4AF37] mt-3 rounded-full" />
         </div>
@@ -58,27 +59,27 @@ export const Attachment: React.FC = () => {
             <div className="space-y-4 max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-xs font-semibold">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>{ATTACHMENT_DATA.statusBadge}</span>
+                <span>{t.attachment.badge}</span>
               </div>
 
               <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                Seeking Industrial Attachment Opportunity — 2027
+                {t.attachment.bannerTitle}
               </h3>
 
               {/* Exact user-provided description */}
               <p className="text-slate-200 text-base sm:text-lg leading-relaxed">
-                "{ATTACHMENT_DATA.quote}"
+                "{t.attachment.quote}"
               </p>
 
               <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-slate-300">
                 <span className="flex items-center gap-1.5 font-medium">
                   <Clock className="w-4 h-4 text-[#D4AF37]" />
-                  <span>{ATTACHMENT_DATA.availability}</span>
+                  <span>{t.attachment.availability}</span>
                 </span>
                 <span>·</span>
-                <span>Duration: {ATTACHMENT_DATA.targetDuration}</span>
+                <span>{language === 'en' ? 'Duration' : 'Muda'}: {t.attachment.duration}</span>
                 <span>·</span>
-                <span>Institution: Kabarak University</span>
+                <span>{language === 'en' ? 'Institution' : 'Chuo'}: {t.attachment.institution}</span>
               </div>
             </div>
 
@@ -88,7 +89,7 @@ export const Attachment: React.FC = () => {
                 onClick={scrollToContact}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm text-[#0B192C] bg-[#D4AF37] hover:bg-[#C59B27] transition-all shadow-lg shadow-[#D4AF37]/20 focus:outline-none focus:ring-2 focus:ring-white"
               >
-                <span>Contact Me About Attachment</span>
+                <span>{t.attachment.contactCta}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
@@ -97,7 +98,7 @@ export const Attachment: React.FC = () => {
                 className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-medium text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg transition-colors"
               >
                 <Edit2 className="w-3.5 h-3.5 text-[#D4AF37]" />
-                <span>Update Attachment Details</span>
+                <span>{t.attachment.updateDetailsBtn}</span>
               </button>
             </div>
 
@@ -114,15 +115,15 @@ export const Attachment: React.FC = () => {
               <div className="flex items-center justify-between pb-4 border-b border-slate-200 mb-6">
                 <div>
                   <h4 className="text-lg font-bold text-[#0B192C]">
-                    Industrial Attachment Record & Placement Profile
+                    {t.attachment.recordTitle}
                   </h4>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    Structure reserved for recording formal industrial attachment placement credentials.
+                    {t.attachment.recordSubtitle}
                   </p>
                 </div>
 
                 <span className="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                  {isPlaced ? 'Placement Active' : 'Attachment Opportunity — Coming Soon'}
+                  {isPlaced ? t.attachment.statusActive : t.attachment.statusComingSoon}
                 </span>
               </div>
 
@@ -133,48 +134,56 @@ export const Attachment: React.FC = () => {
                 <div className="p-4 rounded-xl bg-white border border-slate-200/80">
                   <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">
                     <Building className="w-4 h-4 text-[#0B192C]" />
-                    <span>Organization</span>
+                    <span>{t.attachment.fields.organization}</span>
                   </div>
                   <p className="text-sm font-semibold text-slate-900">
                     {attachmentDetails.organization}
                   </p>
-                  <p className="text-[11px] text-slate-400 mt-0.5">Host enterprise or company</p>
+                  <p className="text-[11px] text-slate-400 mt-0.5">
+                    {language === 'en' ? 'Host enterprise or company' : 'Shirika au kampuni mwenyeji'}
+                  </p>
                 </div>
 
                 {/* Department */}
                 <div className="p-4 rounded-xl bg-white border border-slate-200/80">
                   <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">
                     <Briefcase className="w-4 h-4 text-[#0B192C]" />
-                    <span>Department</span>
+                    <span>{t.attachment.fields.department}</span>
                   </div>
                   <p className="text-sm font-semibold text-slate-900">
                     {attachmentDetails.department}
                   </p>
-                  <p className="text-[11px] text-slate-400 mt-0.5">Assigned functional division</p>
+                  <p className="text-[11px] text-slate-400 mt-0.5">
+                    {language === 'en' ? 'Assigned functional division' : 'Kitengo cha kazi kilichopangiwa'}
+                  </p>
                 </div>
 
                 {/* Attachment Period */}
                 <div className="p-4 rounded-xl bg-white border border-slate-200/80">
                   <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">
                     <Calendar className="w-4 h-4 text-[#0B192C]" />
-                    <span>Attachment Period</span>
+                    <span>{t.attachment.fields.period}</span>
                   </div>
                   <p className="text-sm font-semibold text-slate-900">
                     {attachmentDetails.period}
                   </p>
-                  <p className="text-[11px] text-slate-400 mt-0.5">Scheduled semester timeframe</p>
+                  <p className="text-[11px] text-slate-400 mt-0.5">
+                    {language === 'en' ? 'Scheduled semester timeframe' : 'Muda uliopangwa wa muhula'}
+                  </p>
                 </div>
 
                 {/* Supervisor */}
                 <div className="p-4 rounded-xl bg-white border border-slate-200/80">
                   <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">
                     <UserCheck className="w-4 h-4 text-[#0B192C]" />
-                    <span>Supervisor</span>
+                    <span>{t.attachment.fields.supervisor}</span>
                   </div>
                   <p className="text-sm font-semibold text-slate-900">
                     {attachmentDetails.supervisor}
                   </p>
-                  <p className="text-[11px] text-slate-400 mt-0.5">Industry mentor & assessor</p>
+                  <p className="text-[11px] text-slate-400 mt-0.5">
+                    {language === 'en' ? 'Industry mentor & assessor' : 'Mwelekezi na mtathmini kazini'}
+                  </p>
                 </div>
 
               </div>
@@ -185,7 +194,7 @@ export const Attachment: React.FC = () => {
                 <div className="p-4 rounded-xl bg-white border border-slate-200/80">
                   <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">
                     <ListChecks className="w-4 h-4 text-emerald-600" />
-                    <span>Responsibilities</span>
+                    <span>{t.attachment.fields.responsibilities}</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                     {attachmentDetails.responsibilities}
@@ -195,7 +204,7 @@ export const Attachment: React.FC = () => {
                 <div className="p-4 rounded-xl bg-white border border-slate-200/80">
                   <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">
                     <Award className="w-4 h-4 text-[#C59B27]" />
-                    <span>Skills Acquired</span>
+                    <span>{t.attachment.fields.skillsAcquired}</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                     {attachmentDetails.skillsAcquired}
@@ -205,7 +214,7 @@ export const Attachment: React.FC = () => {
                 <div className="p-4 rounded-xl bg-white border border-slate-200/80">
                   <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">
                     <FileCheck className="w-4 h-4 text-blue-600" />
-                    <span>Projects Completed</span>
+                    <span>{t.attachment.fields.projectsCompleted}</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                     {attachmentDetails.projectsCompleted}
@@ -215,12 +224,12 @@ export const Attachment: React.FC = () => {
               </div>
 
               <div className="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
-                <span>Fields ready for immediate updates upon corporate agreement.</span>
+                <span>{language === 'en' ? 'Fields ready for immediate updates upon corporate agreement.' : 'Sehemu ziko tayari kusasishwa pindi makubaliano yatakapofikiwa.'}</span>
                 <button
                   onClick={() => setIsEditing(true)}
                   className="font-bold text-[#0B192C] hover:underline no-print"
                 >
-                  Edit Attachment Fields Now
+                  {t.attachment.editNowPrompt}
                 </button>
               </div>
 
@@ -233,11 +242,11 @@ export const Attachment: React.FC = () => {
             <div className="bg-slate-50 rounded-2xl border border-slate-200 p-6">
               <h4 className="text-sm font-bold uppercase tracking-wider text-slate-900 mb-4 flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-[#C59B27]" />
-                <span>Target Attachment Roles</span>
+                <span>{t.attachment.targetRolesTitle}</span>
               </h4>
 
               <div className="space-y-2.5">
-                {ATTACHMENT_DATA.targetDepartments.map((dept, index) => (
+                {t.attachment.targetRoles.map((dept, index) => (
                   <div
                     key={index}
                     className="p-3 rounded-xl bg-white border border-slate-200/80 text-xs font-medium text-slate-800 flex items-start gap-2.5"
@@ -250,10 +259,10 @@ export const Attachment: React.FC = () => {
 
               <div className="mt-6 pt-4 border-t border-slate-200 text-xs text-slate-600 space-y-2">
                 <p className="font-semibold text-slate-800">
-                  Why recruit a Kabarak DBIT attache?
+                  {t.attachment.whyRecruitTitle}
                 </p>
                 <p className="leading-relaxed">
-                  Students combine rigorous understanding of business operations with practical IT application—capable of immediate utility in database auditing, IT helpdesk, data entry verification, and office productivity automation.
+                  {t.attachment.whyRecruitDesc}
                 </p>
               </div>
 
@@ -262,7 +271,7 @@ export const Attachment: React.FC = () => {
                   onClick={scrollToContact}
                   className="w-full py-2.5 px-4 text-xs font-bold text-white bg-[#0B192C] hover:bg-[#1E3E62] rounded-xl transition-colors shadow-sm"
                 >
-                  Send Attachment Inquiry
+                  {t.attachment.sendInquiryBtn}
                 </button>
               </div>
             </div>
@@ -278,10 +287,10 @@ export const Attachment: React.FC = () => {
         <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 text-left no-print">
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200">
             <h3 className="text-lg font-bold text-slate-900 mb-1">
-              Update Attachment Details
+              {t.attachment.updateDetailsBtn}
             </h3>
             <p className="text-xs text-slate-500 mb-4">
-              Enter details once your 2027 industrial attachment is confirmed.
+              {language === 'en' ? 'Enter details once your 2027 industrial attachment is confirmed.' : 'Weka maelezo pindi nafasi yako ya 2027 itakapothibitishwa.'}
             </p>
 
             <form
@@ -293,7 +302,7 @@ export const Attachment: React.FC = () => {
               className="space-y-3"
             >
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Organization</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">{t.attachment.fields.organization}</label>
                 <input
                   type="text"
                   value={attachmentDetails.organization}
@@ -303,7 +312,7 @@ export const Attachment: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Department</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">{t.attachment.fields.department}</label>
                 <input
                   type="text"
                   value={attachmentDetails.department}
@@ -313,7 +322,7 @@ export const Attachment: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Attachment Period</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">{t.attachment.fields.period}</label>
                 <input
                   type="text"
                   value={attachmentDetails.period}
@@ -323,7 +332,7 @@ export const Attachment: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Supervisor</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">{t.attachment.fields.supervisor}</label>
                 <input
                   type="text"
                   value={attachmentDetails.supervisor}
@@ -333,7 +342,7 @@ export const Attachment: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Responsibilities</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">{t.attachment.fields.responsibilities}</label>
                 <textarea
                   rows={2}
                   value={attachmentDetails.responsibilities}
@@ -343,7 +352,7 @@ export const Attachment: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Skills Acquired</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">{t.attachment.fields.skillsAcquired}</label>
                 <textarea
                   rows={2}
                   value={attachmentDetails.skillsAcquired}
@@ -353,7 +362,7 @@ export const Attachment: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Projects Completed</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">{t.attachment.fields.projectsCompleted}</label>
                 <textarea
                   rows={2}
                   value={attachmentDetails.projectsCompleted}
@@ -368,13 +377,13 @@ export const Attachment: React.FC = () => {
                   onClick={() => setIsEditing(false)}
                   className="px-3 py-1.5 text-xs text-slate-600 hover:text-slate-800"
                 >
-                  Cancel
+                  {language === 'en' ? 'Cancel' : 'Ghairi'}
                 </button>
                 <button
                   type="submit"
                   className="px-4 py-2 text-xs font-bold text-white bg-[#0B192C] hover:bg-[#1E3E62] rounded-lg shadow-sm"
                 >
-                  Save Attachment Data
+                  {language === 'en' ? 'Save Attachment Data' : 'Hifadhi Data ya Attachment'}
                 </button>
               </div>
             </form>

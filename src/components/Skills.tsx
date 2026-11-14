@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { SKILLS_DATA } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
+import { useSearch } from '../context/SearchContext';
 import { 
   FileText, 
   Table, 
@@ -14,59 +15,53 @@ import {
   BarChart3, 
   Cpu,
   CheckCircle,
-  Briefcase
+  Briefcase,
+  Search,
+  X
 } from 'lucide-react';
 
 export const Skills: React.FC = () => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const { t } = useLanguage();
+  const { 
+    searchQuery, 
+    clearSearch, 
+    isSearching, 
+    matchedSkillsGroups, 
+    totalSkillsMatches 
+  } = useSearch();
 
-  const categories = [
-    'All',
-    'Business & Productivity',
-    'Programming',
-    'Databases',
-    'Networking',
-    'Data & Analytics'
+  const [selectedCategoryIndex, setSelectedCategoryIndex] = useState<number>(0);
+
+  // Categories list with "All" as first option
+  const categoryFilters = [
+    { id: 0, label: t.skills.allTab },
+    ...t.skills.categories.map((c, idx) => ({ id: idx + 1, label: c.category }))
   ];
 
   // Helper to map skill names to appropriate icons
   const getSkillIcon = (name: string) => {
-    switch (name.toLowerCase()) {
-      case 'microsoft word':
-        return <FileText className="w-5 h-5 text-blue-600" />;
-      case 'microsoft excel':
-        return <Table className="w-5 h-5 text-emerald-600" />;
-      case 'microsoft powerpoint':
-        return <Presentation className="w-5 h-5 text-orange-600" />;
-      case 'microsoft access':
-        return <Database className="w-5 h-5 text-rose-600" />;
-      case 'computer applications':
-        return <Monitor className="w-5 h-5 text-indigo-600" />;
-      case 'vb.net':
-        return <Code2 className="w-5 h-5 text-purple-600" />;
-      case 'desktop application programming':
-        return <Layers className="w-5 h-5 text-blue-700" />;
-      case 'c programming fundamentals':
-        return <Terminal className="w-5 h-5 text-slate-700" />;
-      case 'web development fundamentals':
-        return <Globe className="w-5 h-5 text-teal-600" />;
-      case 'sql':
-      case 'database management':
-        return <Database className="w-5 h-5 text-amber-600" />;
-      case 'networking fundamentals':
-        return <Network className="w-5 h-5 text-sky-600" />;
-      case 'data analysis':
-        return <BarChart3 className="w-5 h-5 text-green-600" />;
-      case 'business information systems':
-        return <Cpu className="w-5 h-5 text-[#0B192C]" />;
-      default:
-        return <Briefcase className="w-5 h-5 text-slate-600" />;
-    }
+    const n = name.toLowerCase();
+    if (n.includes('word')) return <FileText className="w-5 h-5 text-blue-600" />;
+    if (n.includes('excel')) return <Table className="w-5 h-5 text-emerald-600" />;
+    if (n.includes('powerpoint')) return <Presentation className="w-5 h-5 text-orange-600" />;
+    if (n.includes('access')) return <Database className="w-5 h-5 text-rose-600" />;
+    if (n.includes('computer applications') || n.includes('kompyuta')) return <Monitor className="w-5 h-5 text-indigo-600" />;
+    if (n.includes('vb.net')) return <Code2 className="w-5 h-5 text-purple-600" />;
+    if (n.includes('desktop') || n.includes('programu za kompyuta')) return <Layers className="w-5 h-5 text-blue-700" />;
+    if (n.includes('c ') || n.includes('lugha ya c')) return <Terminal className="w-5 h-5 text-slate-700" />;
+    if (n.includes('web') || n.includes('tovuti')) return <Globe className="w-5 h-5 text-teal-600" />;
+    if (n.includes('sql') || n.includes('database') || n.includes('kanzidata')) return <Database className="w-5 h-5 text-amber-600" />;
+    if (n.includes('network') || n.includes('mitandao')) return <Network className="w-5 h-5 text-sky-600" />;
+    if (n.includes('analysis') || n.includes('uchambuzi')) return <BarChart3 className="w-5 h-5 text-green-600" />;
+    if (n.includes('business information systems') || n.includes('mifumo ya habari')) return <Cpu className="w-5 h-5 text-[#0B192C]" />;
+    return <Briefcase className="w-5 h-5 text-slate-600" />;
   };
 
-  const filteredCategories = selectedCategory === 'All'
-    ? SKILLS_DATA
-    : SKILLS_DATA.filter(cat => cat.category === selectedCategory);
+  const activeCategories = isSearching
+    ? matchedSkillsGroups
+    : (selectedCategoryIndex === 0
+        ? t.skills.categories
+        : [t.skills.categories[selectedCategoryIndex - 1]]);
 
   return (
     <section id="skills" className="py-20 bg-slate-50 border-b border-slate-200/80">
@@ -75,37 +70,89 @@ export const Skills: React.FC = () => {
         {/* Section Header */}
         <div className="max-w-3xl mb-10 text-left">
           <p className="text-xs font-bold tracking-widest text-[#C59B27] uppercase mb-2">
-            Technical Competencies
+            {t.skills.subtitle}
           </p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B192C] tracking-tight">
-            Technical Skills
+            {t.skills.title}
           </h2>
           <p className="mt-3 text-base text-slate-600">
-            Categorized technical capabilities acquired through practical coursework, laboratory assignments, and independent study in Business Information Technology at Kabarak University.
+            {t.skills.description}
           </p>
           <div className="h-1 w-16 bg-[#D4AF37] mt-3 rounded-full" />
         </div>
 
-        {/* Category Filter Controls (Segmented Tabs) */}
-        <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-slate-200/70 rounded-xl mb-12 max-w-fit no-print">
-          {categories.map((category) => (
+        {/* Search Active Filter Banner */}
+        {isSearching && (
+          <div className="mb-8 p-4 rounded-2xl bg-amber-50 border border-amber-200/80 flex flex-wrap items-center justify-between gap-3 text-left animate-in fade-in duration-150">
+            <div className="flex items-center gap-2.5">
+              <span className="p-2 rounded-xl bg-[#D4AF37] text-[#0B192C]">
+                <Search className="w-4 h-4" />
+              </span>
+              <div>
+                <p className="text-xs font-bold text-slate-800">
+                  {t.search.filterBadge}: <span className="text-[#0B192C] font-extrabold underline">"{searchQuery}"</span>
+                </p>
+                <p className="text-[11px] text-slate-600">
+                  {totalSkillsMatches} {t.search.skillsMatches}
+                </p>
+              </div>
+            </div>
             <button
-              key={category}
-              onClick={() => setSelectedCategory(category)}
-              className={`px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B192C] ${
-                selectedCategory === category
-                  ? 'bg-[#0B192C] text-white shadow-sm'
-                  : 'text-slate-700 hover:text-slate-900 hover:bg-slate-300/60'
-              }`}
+              type="button"
+              onClick={clearSearch}
+              className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800 transition-colors shadow-xs flex items-center gap-1.5"
             >
-              {category}
+              <X className="w-3.5 h-3.5 text-slate-500" />
+              <span>{t.search.clearFilter}</span>
             </button>
-          ))}
-        </div>
+          </div>
+        )}
+
+        {/* Category Filter Controls (Segmented Tabs) - hidden while actively searching */}
+        {!isSearching && (
+          <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-slate-200/70 rounded-xl mb-12 max-w-fit no-print">
+            {categoryFilters.map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => setSelectedCategoryIndex(cat.id)}
+                className={`px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B192C] ${
+                  selectedCategoryIndex === cat.id
+                    ? 'bg-[#0B192C] text-white shadow-sm'
+                    : 'text-slate-700 hover:text-slate-900 hover:bg-slate-300/60'
+                }`}
+              >
+                {cat.label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* No Skills Found State */}
+        {isSearching && activeCategories.length === 0 && (
+          <div className="py-12 px-6 rounded-3xl bg-white border border-slate-200 text-center space-y-4 max-w-lg mx-auto">
+            <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 text-[#C59B27] flex items-center justify-center mx-auto">
+              <Search className="w-6 h-6" />
+            </div>
+            <div>
+              <h3 className="text-base font-bold text-slate-900">{t.search.noResultsTitle}</h3>
+              <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                {t.search.noResultsSkills}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={clearSearch}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0B192C] text-white text-xs font-bold hover:bg-[#1E3E62] transition-colors"
+            >
+              <X className="w-3.5 h-3.5" />
+              <span>{t.search.clearFilter}</span>
+            </button>
+          </div>
+        )}
 
         {/* Skill Category Blocks */}
         <div className="space-y-12">
-          {filteredCategories.map((catGroup) => (
+          {activeCategories.map((catGroup) => (
             <div key={catGroup.category} className="space-y-4 text-left">
               
               {/* Category Header Strip */}
@@ -119,7 +166,7 @@ export const Skills: React.FC = () => {
                   </p>
                 </div>
                 <span className="text-xs font-medium text-slate-500 tabular-nums">
-                  {catGroup.skills.length} {catGroup.skills.length === 1 ? 'skill area' : 'skill areas'}
+                  {catGroup.skills.length} {catGroup.skills.length === 1 ? t.skills.skillUnitSingular : t.skills.skillUnitPlural}
                 </span>
               </div>
 
@@ -156,7 +203,7 @@ export const Skills: React.FC = () => {
                     <div className="pt-3 border-t border-slate-100 flex items-start gap-1.5 text-[11px] text-slate-500">
                       <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                       <span className="leading-tight font-medium text-slate-700">
-                        Application: {skill.useCase}
+                        {t.skills.applicationPrefix}: {skill.useCase}
                       </span>
                     </div>
 
@@ -172,17 +219,17 @@ export const Skills: React.FC = () => {
         <div className="mt-14 p-5 rounded-xl bg-slate-100 border border-slate-200 text-left flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <p className="text-sm font-bold text-slate-900">
-              Pragmatic Business IT Foundation
+              {t.skills.rigorTitle}
             </p>
             <p className="text-xs text-slate-600">
-              Serah's coursework prioritizes how databases, networking, and software tools directly serve organizational efficiency and reporting.
+              {t.skills.rigorDesc}
             </p>
           </div>
           <a
             href="#attachment"
             className="px-4 py-2 text-xs font-semibold text-[#0B192C] bg-[#D4AF37] hover:bg-[#C59B27] rounded-lg transition-colors whitespace-nowrap shrink-0 shadow-sm no-print"
           >
-            Review Attachment Preparedness
+            {t.skills.rigorCta}
           </a>
         </div>
 

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 import { 
   Mail, 
   Phone, 
@@ -9,11 +10,12 @@ import {
   Send, 
   CheckCircle2, 
   Clock, 
-  Building2,
   Edit2
 } from 'lucide-react';
 
 export const Contact: React.FC = () => {
+  const { language, t } = useLanguage();
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -46,7 +48,8 @@ export const Contact: React.FC = () => {
   };
 
   const handleMailto = () => {
-    const subject = encodeURIComponent(formData.subject || 'Industrial Attachment / Professional Inquiry');
+    const defaultSubj = language === 'en' ? 'Industrial Attachment / Professional Inquiry' : 'Nafasi ya Mafunzo kwa Vitendo / Mawasiliano ya Kikazi';
+    const subject = encodeURIComponent(formData.subject || defaultSubj);
     const body = encodeURIComponent(`Hello Serah,\n\nMy name is ${formData.name || '[Your Name]'}.\n\n${formData.message || ''}\n\nBest regards,\n${formData.name || ''}\n${formData.email || ''}`);
     window.location.href = `mailto:${contactInfo.email}?subject=${subject}&body=${body}`;
   };
@@ -58,13 +61,13 @@ export const Contact: React.FC = () => {
         {/* Section Header */}
         <div className="max-w-3xl mb-12 text-left">
           <p className="text-xs font-bold tracking-widest text-[#C59B27] uppercase mb-2">
-            Get In Touch
+            {t.contact.subtitle}
           </p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B192C] tracking-tight">
-            Let's Connect
+            {t.contact.title}
           </h2>
           <p className="mt-3 text-base text-slate-600">
-            Interested in discussing an industrial attachment opportunity for 2027, an academic project collaboration, or professional networking? Please send a message below.
+            {t.contact.description}
           </p>
           <div className="h-1 w-16 bg-[#D4AF37] mt-3 rounded-full" />
         </div>
@@ -78,7 +81,7 @@ export const Contact: React.FC = () => {
               
               <div className="flex items-center justify-between pb-3 border-b border-slate-200">
                 <h3 className="text-lg font-bold text-[#0B192C]">
-                  Contact Information
+                  {t.contact.infoTitle}
                 </h3>
                 <button
                   onClick={() => setShowEditContact(true)}
@@ -101,7 +104,7 @@ export const Contact: React.FC = () => {
                   </div>
                   <div>
                     <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                      Email Address
+                      {t.contact.emailLabel}
                     </p>
                     <p className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors break-all">
                       {contactInfo.email}
@@ -116,12 +119,12 @@ export const Contact: React.FC = () => {
                   </div>
                   <div>
                     <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                      Telephone
+                      {t.contact.phoneLabel}
                     </p>
                     <p className="text-xs sm:text-sm font-semibold text-slate-800">
                       {contactInfo.phone}
                     </p>
-                    <p className="text-[10px] text-slate-400">Available on resume / formal inquiry</p>
+                    <p className="text-[10px] text-slate-400">{t.contact.phoneSub}</p>
                   </div>
                 </div>
 
@@ -132,12 +135,12 @@ export const Contact: React.FC = () => {
                   </div>
                   <div>
                     <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                      Location & Campus
+                      {t.contact.locationLabel}
                     </p>
                     <p className="text-xs sm:text-sm font-semibold text-slate-800">
-                      Kabarak University, Nakuru, Kenya
+                      {t.contact.locationValue}
                     </p>
-                    <p className="text-[10px] text-slate-400">Open to attachment across Kenya / Remote</p>
+                    <p className="text-[10px] text-slate-400">{t.contact.locationSub}</p>
                   </div>
                 </div>
 
@@ -146,7 +149,7 @@ export const Contact: React.FC = () => {
               {/* Social Channels (Editable Links) */}
               <div className="pt-4 border-t border-slate-200 space-y-3">
                 <p className="text-xs font-bold text-slate-700 uppercase tracking-wider">
-                  Professional Profiles
+                  {t.contact.profilesTitle}
                 </p>
                 <div className="flex flex-wrap items-center gap-3">
                   <a
@@ -175,10 +178,10 @@ export const Contact: React.FC = () => {
               <div className="p-3.5 rounded-xl bg-[#0B192C] text-white text-xs space-y-1">
                 <div className="flex items-center gap-1.5 font-bold text-[#D4AF37]">
                   <Clock className="w-3.5 h-3.5" />
-                  <span>Prompt Response Commitment</span>
+                  <span>{t.contact.responseCommitmentTitle}</span>
                 </div>
                 <p className="text-slate-300 text-[11px] leading-relaxed">
-                  Serah routinely monitors email communications for industrial attachment notices, academic inquiries, and interview invitations.
+                  {t.contact.responseCommitmentDesc}
                 </p>
               </div>
 
@@ -192,10 +195,10 @@ export const Contact: React.FC = () => {
               
               <div className="mb-6 pb-3 border-b border-slate-200">
                 <h3 className="text-lg font-bold text-[#0B192C]">
-                  Send a Direct Message
+                  {t.contact.formTitle}
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Fill in your details and Serah will get back to you promptly.
+                  {t.contact.formSub}
                 </p>
               </div>
 
@@ -206,10 +209,10 @@ export const Contact: React.FC = () => {
                   </div>
                   <div className="space-y-1">
                     <h4 className="text-base font-bold text-emerald-900">
-                      Thank You, Message Sent!
+                      {t.contact.successTitle}
                     </h4>
                     <p className="text-xs text-emerald-700 max-w-md mx-auto leading-relaxed">
-                      Your inquiry has been received. Serah Mukami will review your message and reply via email ({formData.email || 'your email address'}).
+                      {t.contact.successDesc}
                     </p>
                   </div>
                   <div className="pt-2 flex justify-center gap-3">
@@ -217,7 +220,7 @@ export const Contact: React.FC = () => {
                       onClick={handleMailto}
                       className="px-4 py-2 text-xs font-semibold text-emerald-800 bg-white border border-emerald-300 rounded-lg hover:bg-emerald-100 transition-colors"
                     >
-                      Open in Email App
+                      {t.contact.openEmailApp}
                     </button>
                     <button
                       onClick={() => {
@@ -226,7 +229,7 @@ export const Contact: React.FC = () => {
                       }}
                       className="px-4 py-2 text-xs font-semibold text-slate-700 bg-emerald-100/50 hover:bg-emerald-100 rounded-lg transition-colors"
                     >
-                      Send Another Message
+                      {t.contact.sendAnother}
                     </button>
                   </div>
                 </div>
@@ -237,14 +240,14 @@ export const Contact: React.FC = () => {
                     {/* Name */}
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Your Full Name *
+                        {t.contact.nameLabel}
                       </label>
                       <input
                         type="text"
                         required
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        placeholder="e.g. John Doe / HR Manager"
+                        placeholder={t.contact.namePlaceholder}
                         className="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0B192C] focus:border-transparent transition-all"
                       />
                     </div>
@@ -252,14 +255,14 @@ export const Contact: React.FC = () => {
                     {/* Email */}
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Your Email Address *
+                        {t.contact.emailInputLabel}
                       </label>
                       <input
                         type="email"
                         required
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="e.g. manager@organization.co.ke"
+                        placeholder={t.contact.emailPlaceholder}
                         className="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0B192C] focus:border-transparent transition-all"
                       />
                     </div>
@@ -268,14 +271,14 @@ export const Contact: React.FC = () => {
                   {/* Subject */}
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1">
-                      Subject / Purpose *
+                      {t.contact.subjectLabel}
                     </label>
                     <input
                       type="text"
                       required
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      placeholder="e.g. Industrial Attachment 2027 / ICT Opportunity"
+                      placeholder={t.contact.subjectPlaceholder}
                       className="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0B192C] focus:border-transparent transition-all"
                     />
                   </div>
@@ -283,14 +286,14 @@ export const Contact: React.FC = () => {
                   {/* Message */}
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1">
-                      Message *
+                      {t.contact.messageLabel}
                     </label>
                     <textarea
                       required
                       rows={5}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Please outline the organization, opportunity details, or questions..."
+                      placeholder={t.contact.messagePlaceholder}
                       className="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0B192C] focus:border-transparent transition-all"
                     />
                   </div>
@@ -303,7 +306,7 @@ export const Contact: React.FC = () => {
                       className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#0B192C] hover:bg-[#1E3E62] disabled:opacity-50 transition-all shadow-md focus:outline-none focus:ring-2 focus:ring-[#0B192C]"
                     >
                       <Send className="w-4 h-4 text-[#D4AF37]" />
-                      <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
+                      <span>{isSubmitting ? t.contact.sendingBtn : t.contact.sendBtn}</span>
                     </button>
 
                     <button
@@ -311,7 +314,7 @@ export const Contact: React.FC = () => {
                       onClick={handleMailto}
                       className="text-xs text-slate-600 hover:text-[#0B192C] font-semibold underline underline-offset-4"
                     >
-                      Or launch your default email client
+                      {t.contact.directEmailClient}
                     </button>
                   </div>
 
@@ -330,10 +333,10 @@ export const Contact: React.FC = () => {
         <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 text-left no-print">
           <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
             <h3 className="text-lg font-bold text-slate-900 mb-1">
-              Personalize Contact Details
+              {language === 'en' ? 'Personalize Contact Details' : 'Badilisha Maelezo ya Mawasiliano'}
             </h3>
             <p className="text-xs text-slate-500 mb-4">
-              Update your email, phone, or LinkedIn profile URL.
+              {language === 'en' ? 'Update your email, phone, or LinkedIn profile URL.' : 'Sasisha barua pepe, simu, au wasifu wa LinkedIn.'}
             </p>
 
             <form
@@ -389,13 +392,13 @@ export const Contact: React.FC = () => {
                   onClick={() => setShowEditContact(false)}
                   className="px-3 py-1.5 text-xs text-slate-600 hover:text-slate-800"
                 >
-                  Cancel
+                  {language === 'en' ? 'Cancel' : 'Ghairi'}
                 </button>
                 <button
                   type="submit"
                   className="px-4 py-2 text-xs font-bold text-white bg-[#0B192C] hover:bg-[#1E3E62] rounded-lg shadow-sm"
                 >
-                  Update Information
+                  {language === 'en' ? 'Update Information' : 'Sasisha Taarifa'}
                 </button>
               </div>
             </form>

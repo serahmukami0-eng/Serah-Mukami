@@ -72,7 +72,7 @@
   button.no-print,
   input[type="file"],
   .modal-backdrop,
-  [aria-modal="true"]:not(#cv-printable-modal),
+  [aria-modal="true"]:not(#cv-printable-modal):not(#qr-printable-modal),
   form,
   button[type="submit"] {
     display: none !important;

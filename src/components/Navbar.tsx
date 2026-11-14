@@ -1,27 +1,31 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight, FileText } from 'lucide-react';
+import { Menu, X, ArrowUpRight, FileText, Globe, QrCode } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { TopSearchBar } from './TopSearchBar';
 
 interface NavbarProps {
   onOpenCvModal: () => void;
+  onOpenQrModal?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenCvModal }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenCvModal, onOpenQrModal }) => {
+  const { language, setLanguage, t } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [scrollProgress, setScrollProgress] = useState(0);
 
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Education', href: '#education' },
-    { name: 'Attachment', href: '#attachment' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Certificates', href: '#certificates' },
-    { name: 'CV', href: '#cv' },
-    { name: 'Contact', href: '#contact' },
+    { name: t.nav.home, href: '#home', id: 'home' },
+    { name: t.nav.about, href: '#about', id: 'about' },
+    { name: t.nav.skills, href: '#skills', id: 'skills' },
+    { name: t.nav.projects, href: '#projects', id: 'projects' },
+    { name: t.nav.education, href: '#education', id: 'education' },
+    { name: t.nav.attachment, href: '#attachment', id: 'attachment' },
+    { name: t.nav.experience, href: '#experience', id: 'experience' },
+    { name: t.nav.certificates, href: '#certificates', id: 'certificates' },
+    { name: t.nav.cv, href: '#cv', id: 'cv' },
+    { name: t.nav.contact, href: '#contact', id: 'contact' },
   ];
 
   useEffect(() => {
@@ -121,12 +125,61 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCvModal }) => {
 
           {/* Right Action Buttons */}
           <div className="hidden sm:flex items-center gap-2.5">
+            {/* Desktop Global Search Bar */}
+            <TopSearchBar variant="navbar" className="hidden lg:block mr-1" />
+
+            {/* Language Switcher Toggle Pill */}
+            <div 
+              className="flex items-center bg-slate-800/90 border border-slate-700/80 rounded-lg p-0.5 text-xs font-semibold shadow-inner"
+              role="group" 
+              aria-label="Language selector / Kiteuzi cha lugha"
+            >
+              <button
+                type="button"
+                onClick={() => setLanguage('en')}
+                className={`px-2 py-1 rounded transition-all flex items-center gap-1 ${
+                  language === 'en'
+                    ? 'bg-[#D4AF37] text-[#0B192C] font-bold shadow-sm'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+                aria-pressed={language === 'en'}
+                title="Switch to English"
+              >
+                <span>EN</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setLanguage('sw')}
+                className={`px-2 py-1 rounded transition-all flex items-center gap-1 ${
+                  language === 'sw'
+                    ? 'bg-[#D4AF37] text-[#0B192C] font-bold shadow-sm'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+                aria-pressed={language === 'sw'}
+                title="Badili kwa Kiswahili"
+              >
+                <span>SW</span>
+              </button>
+            </div>
+
+            {/* Recruiter QR Code Button */}
+            {onOpenQrModal && (
+              <button
+                onClick={onOpenQrModal}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-slate-800/80 hover:bg-slate-700 border border-slate-700 rounded-lg transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+                title={language === 'en' ? 'Quick QR code for recruiters' : 'Msimbo wa QR kwa ajili ya waajiri'}
+              >
+                <QrCode className="w-3.5 h-3.5 text-[#D4AF37]" />
+                <span>{t.qr.navButton}</span>
+              </button>
+            )}
+
             <button
               onClick={onOpenCvModal}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-slate-800/80 hover:bg-slate-700 border border-slate-700 rounded-lg transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-slate-800/80 hover:bg-slate-700 border border-slate-700 rounded-lg transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
             >
               <FileText className="w-3.5 h-3.5 text-[#D4AF37]" />
-              <span>CV</span>
+              <span>{t.nav.cv}</span>
             </button>
             <a
               href="#attachment"
@@ -134,15 +187,58 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCvModal }) => {
                 e.preventDefault();
                 handleLinkClick('#attachment');
               }}
-              className="inline-flex items-center gap-1 px-3.5 py-1.5 text-xs font-semibold text-[#0B192C] bg-[#D4AF37] hover:bg-[#C59B27] rounded-lg transition-all shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-[#0B192C] bg-[#D4AF37] hover:bg-[#C59B27] rounded-lg transition-all shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              <span>Attachment '27</span>
+              <span>{t.nav.attachmentAction}</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
 
-          {/* Mobile Hamburger Button */}
+          {/* Mobile Right Controls: Language toggle + QR + Hamburger */}
           <div className="flex items-center gap-2 lg:hidden">
+            {/* Mobile QR Quick Button */}
+            {onOpenQrModal && (
+              <button
+                type="button"
+                onClick={onOpenQrModal}
+                className="p-1.5 text-slate-300 hover:text-white bg-slate-800/90 border border-slate-700/80 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+                aria-label="Generate or scan QR code"
+                title={t.qr.navButton}
+              >
+                <QrCode className="w-4 h-4 text-[#D4AF37]" />
+              </button>
+            )}
+
+            {/* Mobile compact language toggle */}
+            <div 
+              className="flex items-center bg-slate-800/90 border border-slate-700/80 rounded-lg p-0.5 text-xs font-semibold sm:hidden"
+              role="group" 
+              aria-label="Language selector"
+            >
+              <button
+                type="button"
+                onClick={() => setLanguage('en')}
+                className={`px-1.5 py-0.5 rounded text-[11px] font-bold transition-all ${
+                  language === 'en'
+                    ? 'bg-[#D4AF37] text-[#0B192C]'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLanguage('sw')}
+                className={`px-1.5 py-0.5 rounded text-[11px] font-bold transition-all ${
+                  language === 'sw'
+                    ? 'bg-[#D4AF37] text-[#0B192C]'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                SW
+              </button>
+            </div>
+
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -157,12 +253,49 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCvModal }) => {
       {/* Mobile Dropdown Menu */}
       {mobileMenuOpen && (
         <div className="lg:hidden bg-[#0B192C] border-b border-slate-800 px-4 pt-2 pb-6 space-y-1 shadow-xl">
+          {/* Mobile Language Bar inside drawer */}
+          <div className="flex items-center justify-between pb-3 pt-1 border-b border-slate-800">
+            <span className="text-xs font-medium text-slate-400 flex items-center gap-1.5">
+              <Globe className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <span>{language === 'en' ? 'Choose Language' : 'Chagua Lugha'}:</span>
+            </span>
+            <div className="flex items-center gap-1 bg-slate-800 border border-slate-700 rounded-lg p-0.5 text-xs font-semibold">
+              <button
+                type="button"
+                onClick={() => setLanguage('en')}
+                className={`px-3 py-1 rounded transition-all ${
+                  language === 'en'
+                    ? 'bg-[#D4AF37] text-[#0B192C] font-bold'
+                    : 'text-slate-300'
+                }`}
+              >
+                English
+              </button>
+              <button
+                type="button"
+                onClick={() => setLanguage('sw')}
+                className={`px-3 py-1 rounded transition-all ${
+                  language === 'sw'
+                    ? 'bg-[#D4AF37] text-[#0B192C] font-bold'
+                    : 'text-slate-300'
+                }`}
+              >
+                Kiswahili
+              </button>
+            </div>
+          </div>
+
+          {/* Mobile Global Search Bar */}
+          <div className="py-2 border-b border-slate-800">
+            <TopSearchBar variant="navbar" className="w-full" />
+          </div>
+
           <div className="grid grid-cols-2 gap-1 py-2 border-b border-slate-800 mb-3">
             {navLinks.map((link) => {
-              const isActive = activeSection === link.href.substring(1);
+              const isActive = activeSection === link.id;
               return (
                 <a
-                  key={link.name}
+                  key={link.id}
                   href={link.href}
                   onClick={(e) => {
                     e.preventDefault();
@@ -181,6 +314,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCvModal }) => {
           </div>
 
           <div className="flex flex-col gap-2 pt-2">
+            {onOpenQrModal && (
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenQrModal();
+                }}
+                className="w-full flex items-center justify-center gap-2 py-2.5 px-4 text-xs font-semibold text-white bg-slate-800/90 border border-slate-700 rounded-lg hover:bg-slate-700 transition-colors"
+              >
+                <QrCode className="w-4 h-4 text-[#D4AF37]" />
+                <span>{language === 'en' ? 'Recruiter QR Code & Badge' : 'Msimbo wa QR na Kadi ya Mwajiri'}</span>
+              </button>
+            )}
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
@@ -189,7 +334,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCvModal }) => {
               className="w-full flex items-center justify-center gap-2 py-2.5 px-4 text-xs font-semibold text-white bg-slate-800 border border-slate-700 rounded-lg"
             >
               <FileText className="w-4 h-4 text-[#D4AF37]" />
-              <span>View & Download CV</span>
+              <span>{t.cv.previewBtn || 'View & Download CV'}</span>
             </button>
             <a
               href="#contact"
@@ -199,7 +344,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCvModal }) => {
               }}
               className="w-full flex items-center justify-center gap-1.5 py-2.5 px-4 text-xs font-semibold text-[#0B192C] bg-[#D4AF37] hover:bg-[#C59B27] rounded-lg"
             >
-              <span>Contact Serah Mukami</span>
+              <span>{language === 'en' ? 'Contact Serah Mukami' : 'Wasiliana na Serah Mukami'}</span>
               <ArrowUpRight className="w-4 h-4" />
             </a>
           </div>

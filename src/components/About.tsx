@@ -1,30 +1,11 @@
 import React from 'react';
-import { PERSONAL_INFO, STATISTICS_DATA } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 import { Building2, GraduationCap, Compass, Layers, Database, Network, Binary, ShieldCheck } from 'lucide-react';
 
 export const About: React.FC = () => {
-  const coreInterests = [
-    {
-      title: "Business Technology",
-      description: "Understanding how modern digital tools, ERPs, and information systems empower organizations to streamline day-to-day operations.",
-      icon: Layers,
-    },
-    {
-      title: "Databases & SQL",
-      description: "Structuring relational schemas, maintaining data normalization, and writing queries that power organizational reporting.",
-      icon: Database,
-    },
-    {
-      title: "Data Analysis",
-      description: "Evaluating quantitative records and business metrics to uncover operational patterns and support leadership decisions.",
-      icon: Binary,
-    },
-    {
-      title: "Networking & IT Infrastructure",
-      description: "Grasping fundamental LAN setups, network protocols, hardware troubleshooting, and enterprise workstation support.",
-      icon: Network,
-    },
-  ];
+  const { t } = useLanguage();
+
+  const focusIcons = [Layers, Database, Binary, Network];
 
   return (
     <section id="about" className="py-20 bg-white border-b border-slate-200/80">
@@ -33,10 +14,10 @@ export const About: React.FC = () => {
         {/* Section Header */}
         <div className="max-w-3xl mb-12">
           <p className="text-xs font-bold tracking-widest text-[#C59B27] uppercase mb-2">
-            Professional Profile
+            {t.about.subtitle}
           </p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B192C] tracking-tight">
-            About Me
+            {t.about.title}
           </h2>
           <div className="h-1 w-16 bg-[#D4AF37] mt-3 rounded-full" />
         </div>
@@ -50,13 +31,13 @@ export const About: React.FC = () => {
             {/* Biography paragraphs as supplied */}
             <div className="prose prose-slate text-slate-700 leading-relaxed text-base space-y-4">
               <p>
-                I am currently pursuing a <strong>Diploma in Business Information Technology</strong> at <strong>Kabarak University</strong>. My studies have given me exposure to both business and information technology, allowing me to understand how technology can support organizations, improve processes, manage information, and solve business problems.
+                {t.about.p1}
               </p>
               <p>
-                I am particularly interested in business technology, databases, data analysis, software applications, networking, and digital solutions.
+                {t.about.p2}
               </p>
               <p>
-                I am looking forward to gaining practical industry experience through industrial attachment and continuing to develop my technical and professional skills.
+                {t.about.p3}
               </p>
             </div>
 
@@ -64,12 +45,12 @@ export const About: React.FC = () => {
             <div className="pt-4">
               <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800 mb-4 flex items-center gap-2">
                 <Compass className="w-4 h-4 text-[#C59B27]" />
-                <span>Primary Areas of Focus</span>
+                <span>{t.about.focusTitle}</span>
               </h3>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {coreInterests.map((interest) => {
-                  const Icon = interest.icon;
+                {t.about.focusAreas.map((interest, idx) => {
+                  const Icon = focusIcons[idx % focusIcons.length];
                   return (
                     <div
                       key={interest.title}
@@ -97,13 +78,13 @@ export const About: React.FC = () => {
               </div>
               <div className="space-y-0.5 text-left">
                 <p className="text-xs text-[#D4AF37] font-semibold tracking-wide">
-                  Academic Institution
+                  {t.about.institutionCardTitle}
                 </p>
                 <p className="text-sm sm:text-base font-bold text-white">
                   Kabarak University, Nakuru, Kenya
                 </p>
                 <p className="text-xs text-slate-300">
-                  School of Science, Engineering & Technology / Business IT Studies
+                  {t.about.schoolLabel}
                 </p>
               </div>
             </div>
@@ -118,12 +99,12 @@ export const About: React.FC = () => {
               <div className="flex items-center gap-2 mb-4 pb-3 border-b border-slate-200">
                 <GraduationCap className="w-5 h-5 text-[#C59B27]" />
                 <h3 className="text-base font-bold text-slate-900">
-                  Academic & Attachment Status
+                  {t.about.statsTitle}
                 </h3>
               </div>
 
               <div className="divide-y divide-slate-200/80">
-                {STATISTICS_DATA.map((item) => (
+                {t.about.stats.map((item) => (
                   <div key={item.label} className="py-3.5 first:pt-0 last:pb-0 flex items-center justify-between gap-4">
                     <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">
                       {item.label}
@@ -138,7 +119,7 @@ export const About: React.FC = () => {
               <div className="mt-5 pt-4 border-t border-slate-200 text-xs text-slate-600 bg-white p-3.5 rounded-xl border border-slate-100 flex items-start gap-2.5">
                 <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                 <p>
-                  Official student credentials and verification letters can be provided by Kabarak University upon attachment placement request.
+                  {t.about.verificationNote}
                 </p>
               </div>
             </div>
@@ -159,8 +140,8 @@ export const About: React.FC = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0B192C]/90 via-[#0B192C]/30 to-transparent flex items-end p-4">
                   <div className="text-left text-white">
-                    <p className="text-xs font-semibold text-[#D4AF37]">Academic Environment</p>
-                    <p className="text-sm font-bold">Bridging Business Strategy with IT Solutions</p>
+                    <p className="text-xs font-semibold text-[#D4AF37]">{t.about.campusPhotoTitle}</p>
+                    <p className="text-sm font-bold">{t.about.campusPhotoDesc}</p>
                   </div>
                 </div>
               </div>
