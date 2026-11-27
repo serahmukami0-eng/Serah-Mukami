@@ -1,21 +1,44 @@
-import tailwindcss from '@tailwindcss/vite';
-import react from '@vitejs/plugin-react';
-import path from 'path';
-import {defineConfig} from 'vite';
+import fs from 'node:fs';
+import path from 'node:path';
+import { defineConfig } from 'vite';
+
+function copyDirRecursive(src: string, dest: string) {
+  if (!fs.existsSync(src)) return;
+  fs.mkdirSync(dest, { recursive: true });
+  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    const srcPath = path.join(src, entry.name);
+    const destPath = path.join(dest, entry.name);
+    if (entry.isDirectory()) {
+      copyDirRecursive(srcPath, destPath);
+    } else {
+      fs.copyFileSync(srcPath, destPath);
+    }
+  }
+}
 
 export default defineConfig(() => {
+  const portfolioRoot = path.resolve(__dirname, 'portfolio');
+  const distOutDir = path.resolve(__dirname, 'dist');
+
   return {
-    plugins: [react(), tailwindcss()],
-    resolve: {
-      alias: {
-        '@': path.resolve(__dirname, '.'),
-      },
+    root: portfolioRoot,
+    publicDir: false as const,
+    build: {
+      outDir: distOutDir,
+      emptyOutDir: true,
     },
+    plugins: [
+      {
+        name: 'copy-portfolio-static-folders',
+        closeBundle() {
+          copyDirRecursive(path.join(portfolioRoot, 'cv'), path.join(distOutDir, 'cv'));
+          copyDirRecursive(path.join(portfolioRoot, 'assets'), path.join(distOutDir, 'assets'));
+          copyDirRecursive(path.join(portfolioRoot, 'images'), path.join(distOutDir, 'images'));
+        },
+      },
+    ],
     server: {
-      // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
-      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
   };

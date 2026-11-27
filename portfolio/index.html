@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serah Mukami | Software Developer — Turning Ideas into Digital Solutions</title>
+  <meta name="description" content="Personal Software Developer portfolio of Serah Mukami, Diploma in Business Information Technology (DBIT) student at Kabarak University, Kenya. Turning Ideas into Digital Solutions." />
+  <meta property="og:title" content="Serah Mukami | Software Developer Portfolio" />
+  <meta property="og:description" content="Turning Ideas into Digital Solutions. Explore software development, database, data analysis, and networking projects by Serah Mukami (Kabarak University DBIT)." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- Skip Link for Keyboard Accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Scroll Reading Progress Indicator -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div id="scrollProgressBar" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- =======================================================================
+       TOP NAVIGATION BAR (3-Zone Contract: Brand | 5 Links | 1 Primary CTA)
+       ======================================================================= -->
+  <header id="siteHeader" class="site-header">
+    <div class="container header-inner">
+      <!-- Zone 1: Brand Wordmark -->
+      <a href="#home" class="brand-wordmark" aria-label="Serah Mukami Home">
+        Serah Mukami
+      </a>
+
+      <!-- Zone 2: Desktop Navigation Links -->
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link" data-nav="about">About</a>
+        <a href="#skills" class="nav-link" data-nav="skills">Skills</a>
+        <a href="#projects" class="nav-link" data-nav="projects">Projects</a>
+        <a href="#attachment" class="nav-link" data-nav="attachment">Attachment</a>
+        <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+      </nav>
+
+      <!-- Zone 3: Primary Action & Mobile Toggle -->
+      <div class="header-actions">
+        <button id="headerCvBtn" type="button" class="btn btn-primary btn-sm">
+          Download CV
+        </button>
+
+        <button
+          id="mobileMenuToggle"
+          type="button"
+          class="mobile-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <span class="hamburger-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Responsive Drawer -->
+    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile Navigation" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#skills" class="mobile-nav-link">Skills</a>
+        <a href="#projects" class="mobile-nav-link">Projects</a>
+        <a href="#experience" class="mobile-nav-link">Education &amp; Experience</a>
+        <a href="#attachment" class="mobile-nav-link">Industrial Attachment</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+        <div class="mobile-nav-cta">
+          <button id="mobileCvBtn" type="button" class="btn btn-primary btn-full">
+            View &amp; Download CV
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- =====================================================================
+         HERO SECTION
+         ===================================================================== -->
+    <section id="home" class="hero-section">
+      <div class="hero-ambient" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left Column: Identity & Primary Actions -->
+          <div class="hero-content">
+            <p class="hero-eyebrow">SOFTWARE DEVELOPER</p>
+            <h1 class="hero-title">Turning Ideas into Digital Solutions.</h1>
+            <p class="hero-lead">
+              I am <strong>Serah Mukami</strong>, a final-semester Diploma in Business Information Technology (DBIT) student at Kabarak University, Kenya. I combine software development, relational database design, data analysis, and business systems thinking to build practical digital solutions for real-world organizations.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#projects" class="btn btn-gold">
+                Explore My Projects
+                <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <button id="heroPreviewCvBtn" type="button" class="btn btn-glass">
+                Preview CV
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Glassmorphic Portrait Card -->
+          <div class="hero-visual">
+            <div class="portrait-glass-frame">
+              <div class="portrait-media">
+                <img
+                  src="./images/serah-mukami-profile.jpg"
+                  alt="Portrait of Serah Mukami, Software Developer and DBIT student"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="img-fallback" aria-hidden="true">
+                  <span>SM</span>
+                  <small>Serah Mukami</small>
+                </div>
+              </div>
+              <div class="portrait-caption">
+                <span class="caption-name">Serah Mukami</span>
+                <span class="caption-sep" aria-hidden="true">·</span>
+                <span class="caption-detail">Kabarak University DBIT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full-Width 4-Column Academic & Readiness Strip -->
+        <div class="hero-metrics-strip" aria-label="Candidate Overview">
+          <div class="metric-item">
+            <span class="metric-label">Program</span>
+            <span class="metric-value">Diploma in Business IT (DBIT)</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Institution</span>
+            <span class="metric-value">Kabarak University</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Location</span>
+            <span class="metric-value">Nakuru, Kenya</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Availability</span>
+            <span class="metric-value">2027 Industrial Attachment</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ABOUT SECTION
+         ===================================================================== -->
+    <section id="about" class="section section-light">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">Profile Overview</p>
+          <h2 class="section-title">Bridging Business Strategy &amp; Software Engineering</h2>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="about-grid">
+          <!-- Left Column: Biography & Core Focus Areas -->
+          <div class="about-story reveal">
+            <div class="prose-block">
+              <p>
+                I am currently pursuing a Diploma in Business Information Technology at Kabarak University (Final Semester, 2026). My academic journey has provided balanced training across business administration and information technology, enabling me to understand how software and data systems streamline operations and support organizational growth.
+              </p>
+              <p>
+                I am particularly focused on desktop and web software development, relational database architecture, data analysis, computer networking, and practical digital solutions for small and medium enterprises.
+              </p>
+              <p>
+                Looking ahead to 2027, I am eager to contribute to an organization through an industrial attachment where I can apply my coursework in live technical environments while learning directly from experienced engineers and IT leaders.
+              </p>
+            </div>
+
+            <h3 class="subsection-title">Core Focus Areas</h3>
+            <div class="focus-grid">
+              <article class="surface-card">
+                <h4>Software &amp; Web Development</h4>
+                <p>Building structured desktop interfaces in VB.NET alongside clean HTML5, CSS3, and Vanilla JavaScript web applications.</p>
+              </article>
+              <article class="surface-card">
+                <h4>Databases &amp; Data Modeling</h4>
+                <p>Designing normalized (1NF–3NF) relational schemas, ER diagrams, SQL queries, and Microsoft Access systems.</p>
+              </article>
+              <article class="surface-card">
+                <h4>Data &amp; Business Analytics</h4>
+                <p>Transforming operational datasets using Microsoft Excel modeling, pivot tables, and quantitative techniques.</p>
+              </article>
+              <article class="surface-card">
+                <h4>Networking &amp; IT Support</h4>
+                <p>Applying TCP/IP protocols, IPv4 subnetting, LAN architecture, and troubleshooting practices for reliable connectivity.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Right Column: Campus Visual & Structured Profile Table -->
+          <aside class="about-aside reveal">
+            <div class="campus-card">
+              <div class="campus-media">
+                <img
+                  src="./images/kabarak-campus.jpg"
+                  alt="Kabarak University Academic Environment"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="img-fallback" aria-hidden="true">
+                  <span>Kabarak University</span>
+                  <small>Nakuru, Kenya</small>
+                </div>
+                <div class="campus-scrim">
+                  <span class="campus-kicker">Academic Institution</span>
+                  <p class="campus-name">Kabarak University, Nakuru, Kenya</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="profile-summary-card">
+              <h3>Academic Snapshot</h3>
+              <dl class="summary-list">
+                <div class="summary-row">
+                  <dt>Qualification</dt>
+                  <dd>Diploma in Business IT (DBIT)</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>Study Period</dt>
+                  <dd class="tabular">2024 – 2026</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>Current Standing</dt>
+                  <dd>Final Semester — 2026</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>Secondary</dt>
+                  <dd>KCSE — Completed</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>Placement Goal</dt>
+                  <dd>2027 Industrial Attachment</dd>
+                </div>
+              </dl>
+              <p class="ethics-note">
+                All academic credentials, project deliverables, and coursework details presented in this portfolio reflect verified DBIT studies without fabricated claims.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SKILLS & ANIMATED COMPETENCY INDICATORS
+         ===================================================================== -->
+    <section id="skills" class="section section-muted">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div class="section-header">
+            <p class="section-eyebrow">Technical Stack</p>
+            <h2 class="section-title">Skills &amp; Competencies</h2>
+            <p class="section-subtitle">
+              Practical skills developed through Kabarak University DBIT coursework, laboratory exercises, and applied business systems projects.
+            </p>
+            <div class="section-rule"></div>
+          </div>
+
+          <!-- Skill Category Filter Tabs -->
+          <div class="segmented-tabs" role="tablist" aria-label="Filter skills by category">
+            <button type="button" class="tab-btn active" data-skill-filter="all" role="tab" aria-selected="true">All Skills</button>
+            <button type="button" class="tab-btn" data-skill-filter="programming" role="tab" aria-selected="false">Programming &amp; Web</button>
+            <button type="button" class="tab-btn" data-skill-filter="databases" role="tab" aria-selected="false">Databases &amp; Data</button>
+            <button type="button" class="tab-btn" data-skill-filter="productivity" role="tab" aria-selected="false">Productivity</button>
+            <button type="button" class="tab-btn" data-skill-filter="networking" role="tab" aria-selected="false">Networking</button>
+          </div>
+        </div>
+
+        <div id="skillsGrid" class="skills-grid">
+          <!-- Programming & Web -->
+          <article class="skill-card reveal" data-skill-category="programming">
+            <div class="skill-card-head">
+              <div>
+                <span class="card-meta">Programming · Academic Core</span>
+                <h3>VB.NET</h3>
+              </div>
+              <span class="skill-percent tabular" data-target="80">0%</span>
+            </div>
+            <div class="skill-track" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="VB.NET proficiency">
+              <div class="skill-fill" data-level="80"></div>
+            </div>
+            <p class="skill-desc">Event-driven programming, Windows Forms GUI construction, input validation, and business logic execution.</p>
+            <p class="skill-use">Application: Desktop business record systems</p>
+          </article>
+
+          <article class="skill-card reveal" data-skill-category="programming">
+            <div class="skill-card-head">
+              <div>
+                <span class="card-meta">Web Development · Foundational</span>
+                <h3>HTML5, CSS3 &amp; JavaScript</h3>
+              </div>
+              <span class="skill-percent tabular" data-target="78">0%</span>
+            </div>
+            <div class="skill-track" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100" aria-label="Web development proficiency">
+              <div class="skill-fill" data-level="78"></div>
+            </div>
+            <p class="skill-desc">Semantic HTML5 document architecture, responsive CSS3 layouts, glassmorphic UI, and DOM interactivity.</p>
+            <p class="skill-use">Application: Web portals &amp; responsive UI design</p>
+          </article>
+
+          <article class="skill-card reveal" data-skill-category="programming">
+            <div class="skill-card-head">
+              <div>
+                <span class="card-meta">Programming · Academic Core</span>
+                <h3>Desktop Application Programming</h3>
+              </div>
+              <span class="skill-percent tabular" data-target="76">0%</span>
+            </div>
+            <div class="skill-track" role="progressbar" aria-valuenow="76" aria-valuemin="0" aria-valuemax="100" aria-label="Desktop application programming proficiency">
+              <div class="skill-fill" data-level="76"></div>
+            </div>
+            <p class="skill-desc">Component architecture, event handlers, CRUD workflows, error trapping, and local data persistence.</p>
+            <p class="skill-use">Application: Internal office software utilities</p>
+          </article>
+
+          <article class="skill-card reveal" data-skill-category="programming">
+            <div class="skill-card-head">
+              <div>
+                <span class="card-meta">Programming · Foundational</span>
+                <h3>C Programming Fundamentals</h3>
+              </div>
+              <span class="skill-percent tabular" data-target="70">0%</span>
+            </div>
+            <div class="skill-track" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="C programming proficiency">
+              <div class="skill-fill" data-level="70"></div>
+            </div>
+            <p class="skill-desc">Procedural programming logic, control flow, arrays, functions, and structured algorithmic problem solving.</p>
+            <p class="skill-use">Application: Algorithmic thinking &amp; system logic</p>
+          </article>
+
+          <!-- Databases & Data -->
+          <article class="skill-card reveal" data-skill-category="databases">
+            <div class="skill-card-head">
+              <div>
+                <span class="card-meta">Databases · Intermediate</span>
+                <h3>SQL &amp; Relational Querying</h3>
+              </div>
+              <span class="skill-percent tabular" data-target="82">0%</span>
+            </div>
+            <div class="skill-track" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100" aria-label="SQL proficiency">
+              <div class="skill-fill" data-level="82"></div>
+            </div>
+            <p class="skill-desc">SELECT queries, multi-table JOIN operations, GROUP BY aggregation, subqueries, and integrity constraints.</p>
+            <p class="skill-use">Application: Relational database querying &amp; extraction</p>
+          </article>
+
+          <article class="skill-card reveal" data-skill-category="databases">
+            <div class="skill-card-head">
+              <div>
+                <span class="card-meta">Databases · Academic Core</span>
+                <h3>Database Management &amp; ER Modeling</h3>
+              </div>
+              <span class="skill-percent tabular" data-target="84">0%</span>
+            </div>
+            <div class="skill-track" role="progressbar" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100" aria-label="Database management proficiency">
+              <div class="skill-fill" data-level="84"></div>
+            </div>
+            <p class="skill-desc">Entity-Relationship diagrams, 1NF–3NF normalization, primary/foreign key indexing, and data consistency.</p>
+            <p class="skill-use">Application: Enterprise information architecture</p>
+          </article>
+
+          <article class="skill-card reveal" data-skill-category="databases">
+            <div class="skill-card-head">
+              <div>
+                <span class="card-meta">Data &amp; Analytics · Intermediate</span>
+                <h3>Data Analysis &amp; Business Intelligence</h3>
+              </div>
+              <span class="skill-percent tabular" data-target="79">0%</span>
+            </div>
+            <div class="skill-track" role="progressbar" aria-valuenow="79" aria-valuemin="0" aria-valuemax="100" aria-label="Data analysis proficiency">
+              <div class="skill-fill" data-level="79"></div>
+            </div>
+            <p class="skill-desc">Data cleansing, descriptive statistics, pivot analysis, trend evaluation, and operational reporting charts.</p>
+            <p class="skill-use">Application: Business performance evaluation</p>
+          </article>
+
+          <!-- Business & Productivity -->
+          <article class="skill-card reveal" data-skill-category="productivity">
+            <div class="skill-card-head">
+              <div>
+                <span class="card-meta">Productivity · Proficient</span>
+                <h3>Microsoft Excel &amp; Access</h3>
+              </div>
+              <span class="skill-percent tabular" data-target="88">0%</span>
+            </div>
+            <div class="skill-track" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100" aria-label="Microsoft Excel and Access proficiency">
+              <div class="skill-fill" data-level="88"></div>
+            </div>
+            <p class="skill-desc">Financial formulas, VLOOKUP, pivot tables, relational Access entry forms, parameter queries, and invoice reports.</p>
+            <p class="skill-use">Application: SME data management &amp; modeling</p>
+          </article>
+
+          <article class="skill-card reveal" data-skill-category="productivity">
+            <div class="skill-card-head">
+              <div>
+                <span class="card-meta">Business Systems · Academic Core</span>
+                <h3>Business Information Systems</h3>
+              </div>
+              <span class="skill-percent tabular" data-target="80">0%</span>
+            </div>
+            <div class="skill-track" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Business information systems proficiency">
+              <div class="skill-fill" data-level="80"></div>
+            </div>
+            <p class="skill-desc">MIS, ERP, and Decision Support System principles alongside formal Microsoft Word and PowerPoint reporting.</p>
+            <p class="skill-use">Application: Aligning IT with organizational goals</p>
+          </article>
+
+          <!-- Networking -->
+          <article class="skill-card reveal" data-skill-category="networking">
+            <div class="skill-card-head">
+              <div>
+                <span class="card-meta">Infrastructure · Academic Core</span>
+                <h3>Networking Fundamentals</h3>
+              </div>
+              <span class="skill-percent tabular" data-target="75">0%</span>
+            </div>
+            <div class="skill-track" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Networking fundamentals proficiency">
+              <div class="skill-fill" data-level="75"></div>
+            </div>
+            <p class="skill-desc">OSI 7-layer model, TCP/IP suite, IPv4 subnetting (VLSM), LAN topologies, and switch/router configuration basics.</p>
+            <p class="skill-use">Application: Office LAN setup &amp; IT support</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PROJECTS SECTION (Interactive Category Filter + Case Study Modal)
+         ===================================================================== -->
+    <section id="projects" class="section section-light">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div class="section-header">
+            <p class="section-eyebrow">Selected Works</p>
+            <h2 class="section-title">Software &amp; Systems Projects</h2>
+            <p class="section-subtitle">
+              Practical web platforms, business systems, and academic builds combining modern UI craftsmanship with relational data architecture.
+            </p>
+            <div class="section-rule"></div>
+          </div>
+
+          <!-- Project Category Filter Buttons -->
+          <div class="segmented-tabs" role="tablist" aria-label="Filter projects by category">
+            <button type="button" class="tab-btn active" data-project-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="tab-btn" data-project-filter="web" role="tab" aria-selected="false">Web</button>
+            <button type="button" class="tab-btn" data-project-filter="software" role="tab" aria-selected="false">Software</button>
+            <button type="button" class="tab-btn" data-project-filter="database" role="tab" aria-selected="false">Databases</button>
+            <button type="button" class="tab-btn" data-project-filter="data" role="tab" aria-selected="false">Analytics</button>
+            <button type="button" class="tab-btn" data-project-filter="networking" role="tab" aria-selected="false">Networking</button>
+            <button type="button" class="tab-btn" data-project-filter="upcoming" role="tab" aria-selected="false">Placeholders</button>
+          </div>
+        </div>
+
+        <!-- Featured Project Spotlight (Bizinfo Corner) -->
+        <article class="featured-project reveal" data-project-card data-category="web" data-project-id="bizinfo-corner">
+          <div class="featured-grid">
+            <div class="featured-body">
+              <p class="featured-meta">Business Intelligence &amp; Web · Featured Concept</p>
+              <h3 class="featured-title">Bizinfo Corner</h3>
+              <p class="featured-desc">
+                A business-focused digital platform concept designed to help emerging entrepreneurs understand business growth, access structured operational information, and explore technology-driven approaches to improving business performance.
+              </p>
+              <p class="featured-tags">Business Intelligence · Web Development · Digital Solutions · Data</p>
+              <div class="featured-actions">
+                <button type="button" class="btn btn-gold" data-open-project="bizinfo-corner">
+                  View Case Study
+                </button>
+              </div>
+            </div>
+
+            <div class="featured-media">
+              <img
+                src="./images/bizinfo-corner.jpg"
+                alt="Bizinfo Corner digital platform dashboard preview"
+                referrerpolicy="no-referrer"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="img-fallback" aria-hidden="true">
+                <span>Bizinfo Corner</span>
+                <small>Digital Business Intelligence Concept</small>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Signature Web & Systems Showcase Cards (TravelNest, Kipnex, Project X) -->
+        <div id="showcaseProjectsBlock" class="showcase-block">
+          <h3 class="subsection-title reveal">Web &amp; System Builds</h3>
+          <div id="showcaseProjectsGrid" class="showcase-grid">
+            <!-- PROJECT 1: TRAVELNEST -->
+            <article class="showcase-card reveal" data-project-card data-category="web" data-project-id="travelnest">
+              <div class="showcase-media">
+                <img
+                  src="./images/travelnest-showcase.jpg"
+                  alt="TravelNest coastal destinations and tour booking website preview"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="img-fallback" aria-hidden="true">
+                  <span>TravelNest</span>
+                  <small>Travel Agency Website</small>
+                </div>
+                <div class="showcase-media-scrim" aria-hidden="true"></div>
+              </div>
+              <div class="showcase-body">
+                <div class="showcase-top">
+                  <p class="card-meta">Project 01 · Travel &amp; Hospitality Web</p>
+                  <h3 class="project-title">TravelNest</h3>
+                  <p class="project-desc">
+                    A modern travel agency website offering destinations, tour packages and online booking demonstrations.
+                  </p>
+                </div>
+                <div class="showcase-bottom">
+                  <p class="tech-line">
+                    <span class="tech-label">Technologies:</span>
+                    <span class="tech-stack">HTML · CSS · JavaScript</span>
+                  </p>
+                  <button type="button" class="text-action-btn" data-open-project="travelnest">
+                    View Case Study
+                    <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PROJECT 2: KIPNEX -->
+            <article class="showcase-card reveal" data-project-card data-category="web" data-project-id="kipnex">
+              <div class="showcase-media">
+                <img
+                  src="./images/kipnex-showcase.jpg"
+                  alt="Kipnex fashion and accessories collection showcase"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="img-fallback" aria-hidden="true">
+                  <span>Kipnex</span>
+                  <small>Fashion &amp; Accessories Web</small>
+                </div>
+                <div class="showcase-media-scrim" aria-hidden="true"></div>
+              </div>
+              <div class="showcase-body">
+                <div class="showcase-top">
+                  <p class="card-meta">Project 02 · Fashion &amp; Retail Web</p>
+                  <h3 class="project-title">Kipnex</h3>
+                  <p class="project-desc">
+                    A fashion and accessories business website.
+                  </p>
+                </div>
+                <div class="showcase-bottom">
+                  <p class="tech-line">
+                    <span class="tech-label">Technologies:</span>
+                    <span class="tech-stack">HTML · CSS · JavaScript</span>
+                  </p>
+                  <button type="button" class="text-action-btn" data-open-project="kipnex">
+                    View Case Study
+                    <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PROJECT 3: PROJECT X -->
+            <article class="showcase-card reveal" data-project-card data-category="software" data-project-id="project-x">
+              <div class="showcase-media">
+                <img
+                  src="./images/project-x-showcase.jpg"
+                  alt="Project X research project management system interface concept"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="img-fallback" aria-hidden="true">
+                  <span>Project X</span>
+                  <small>Research Management System</small>
+                </div>
+                <div class="showcase-media-scrim" aria-hidden="true"></div>
+              </div>
+              <div class="showcase-body">
+                <div class="showcase-top">
+                  <p class="card-meta">Project 03 · Research Systems</p>
+                  <h3 class="project-title">Project X</h3>
+                  <p class="project-desc">
+                    A research project management system.
+                  </p>
+                </div>
+                <div class="showcase-bottom">
+                  <p class="tech-line">
+                    <span class="tech-label">Technologies:</span>
+                    <span class="tech-stack tech-pending">To be confirmed</span>
+                  </p>
+                  <button type="button" class="text-action-btn" data-open-project="project-x">
+                    View Case Study
+                    <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Academic Projects & Additional Editable Placeholders -->
+        <div id="academicProjectsBlock" class="academic-projects-block">
+          <h3 class="subsection-title reveal">Academic Coursework &amp; Editable Project Slots</h3>
+          <div id="projectsGrid" class="projects-grid">
+            <article class="project-card reveal" data-project-card data-category="database" data-project-id="database-management-project">
+              <div class="project-card-top">
+                <p class="card-meta">Databases &amp; SQL · Academic Project</p>
+                <h3 class="project-title">Database Management Project</h3>
+                <p class="project-desc">
+                  Comprehensive relational database schema and SQL implementation modeling business transactions, inventory tracking, and customer management up to 3NF normalization.
+                </p>
+              </div>
+              <div class="project-card-bottom">
+                <p class="project-tags">SQL · Relational Schema · Data Modeling · 3NF</p>
+                <button type="button" class="text-action-btn" data-open-project="database-management-project">
+                  View Project Details
+                  <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+
+            <article class="project-card reveal" data-project-card data-category="software" data-project-id="vbnet-desktop-application">
+              <div class="project-card-top">
+                <p class="card-meta">Software Development · Academic Project</p>
+                <h3 class="project-title">VB.NET Desktop Application</h3>
+                <p class="project-desc">
+                  Interactive Windows Forms desktop application built with VB.NET for processing organizational records, featuring input validation, CRUD controls, and error trapping.
+                </p>
+              </div>
+              <div class="project-card-bottom">
+                <p class="project-tags">VB.NET · Windows Forms · CRUD · Event-Driven</p>
+                <button type="button" class="text-action-btn" data-open-project="vbnet-desktop-application">
+                  View Project Details
+                  <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+
+            <article class="project-card reveal" data-project-card data-category="database" data-project-id="ms-access-database-project">
+              <div class="project-card-top">
+                <p class="card-meta">Databases &amp; Productivity · Academic Project</p>
+                <h3 class="project-title">Microsoft Access Database Project</h3>
+                <p class="project-desc">
+                  Complete small-business information system combining relational tables with referential integrity, automated entry forms, parameter queries, and printable invoice reports.
+                </p>
+              </div>
+              <div class="project-card-bottom">
+                <p class="project-tags">Microsoft Access · Queries · Forms · Reporting</p>
+                <button type="button" class="text-action-btn" data-open-project="ms-access-database-project">
+                  View Project Details
+                  <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+
+            <article class="project-card reveal" data-project-card data-category="data" data-project-id="data-analysis-project">
+              <div class="project-card-top">
+                <p class="card-meta">Data &amp; Analytics · Coming Soon</p>
+                <h3 class="project-title">Data Analysis Project</h3>
+                <p class="project-desc">
+                  Quantitative analysis workflow in preparation, focused on cleansing business datasets, pivot table synthesis, and visualizing operational revenue and cost trends.
+                </p>
+              </div>
+              <div class="project-card-bottom">
+                <p class="project-tags">Excel Modeling · Pivot Analysis · Visualization</p>
+                <button type="button" class="text-action-btn" data-open-project="data-analysis-project">
+                  View Project Details
+                  <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+
+            <article class="project-card reveal" data-project-card data-category="networking" data-project-id="networking-project">
+              <div class="project-card-top">
+                <p class="card-meta">Networking &amp; Infrastructure · Academic Project</p>
+                <h3 class="project-title">Networking Project</h3>
+                <p class="project-desc">
+                  Enterprise office network topology and IPv4 VLSM subnetting architecture covering departmental segmentation, switch/router planning, and latency verification.
+                </p>
+              </div>
+              <div class="project-card-bottom">
+                <p class="project-tags">TCP/IP · IPv4 Subnetting · VLSM · LAN Topology</p>
+                <button type="button" class="text-action-btn" data-open-project="networking-project">
+                  View Project Details
+                  <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+
+            <!-- EDITABLE PROJECT PLACEHOLDER 01: Replace data-category, title, description, and technologies in index.html & main.js -->
+            <article class="project-card project-card--placeholder reveal" data-project-card data-category="upcoming" data-project-id="project-placeholder-1">
+              <div class="project-card-top">
+                <p class="card-meta">Editable Slot 01 · Web Application</p>
+                <h3 class="project-title">Upcoming Project Slot 01</h3>
+                <p class="project-desc">
+                  Reserved placeholder card for an upcoming web application or client portal. Update the title, summary, and stack directly in HTML and JS when ready to publish.
+                </p>
+              </div>
+              <div class="project-card-bottom">
+                <p class="project-tags">Technologies: To be added · Editable Template</p>
+                <button type="button" class="text-action-btn" data-open-project="project-placeholder-1">
+                  View Slot Details
+                  <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+
+            <!-- EDITABLE PROJECT PLACEHOLDER 02: Replace data-category, title, description, and technologies in index.html & main.js -->
+            <article class="project-card project-card--placeholder reveal" data-project-card data-category="upcoming" data-project-id="project-placeholder-2">
+              <div class="project-card-top">
+                <p class="card-meta">Editable Slot 02 · Software System</p>
+                <h3 class="project-title">Upcoming Project Slot 02</h3>
+                <p class="project-desc">
+                  Reserved placeholder card for a future software tool, database automation workflow, or attachment deliverable that can be customized later.
+                </p>
+              </div>
+              <div class="project-card-bottom">
+                <p class="project-tags">Technologies: To be added · Editable Template</p>
+                <button type="button" class="text-action-btn" data-open-project="project-placeholder-2">
+                  View Slot Details
+                  <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+
+            <!-- EDITABLE PROJECT PLACEHOLDER 03: Replace data-category, title, description, and technologies in index.html & main.js -->
+            <article class="project-card project-card--placeholder reveal" data-project-card data-category="upcoming" data-project-id="project-placeholder-3">
+              <div class="project-card-top">
+                <p class="card-meta">Editable Slot 03 · Data &amp; Reporting</p>
+                <h3 class="project-title">Upcoming Project Slot 03</h3>
+                <p class="project-desc">
+                  Reserved placeholder card for an upcoming business intelligence dashboard, spreadsheet automation, or analytics case study.
+                </p>
+              </div>
+              <div class="project-card-bottom">
+                <p class="project-tags">Technologies: To be added · Editable Template</p>
+                <button type="button" class="text-action-btn" data-open-project="project-placeholder-3">
+                  View Slot Details
+                  <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+
+            <!-- EDITABLE PROJECT PLACEHOLDER 04: Replace data-category, title, description, and technologies in index.html & main.js -->
+            <article class="project-card project-card--placeholder reveal" data-project-card data-category="upcoming" data-project-id="project-placeholder-4">
+              <div class="project-card-top">
+                <p class="card-meta">Editable Slot 04 · Capstone / Attachment</p>
+                <h3 class="project-title">Upcoming Project Slot 04</h3>
+                <p class="project-desc">
+                  Reserved placeholder card for a 2027 industrial attachment project or collaborative software engineering build to be documented later.
+                </p>
+              </div>
+              <div class="project-card-bottom">
+                <p class="project-tags">Technologies: To be added · Editable Template</p>
+                <button type="button" class="text-action-btn" data-open-project="project-placeholder-4">
+                  View Slot Details
+                  <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <p id="projectFilterEmpty" class="empty-message" hidden>
+          No projects match the selected category.
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         EDUCATION, PRACTICAL EXPERIENCE & CREDENTIALS
+         ===================================================================== -->
+    <section id="experience" class="section section-muted">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">Academic Foundation</p>
+          <h2 class="section-title">Education &amp; Practical Lab Experience</h2>
+          <p class="section-subtitle">
+            Formal Business Information Technology training paired with hands-on laboratory practice at Kabarak University.
+          </p>
+          <div class="section-rule"></div>
+        </div>
+
+        <!-- Education Blocks -->
+        <div class="education-grid">
+          <article class="edu-card reveal">
+            <div class="edu-head">
+              <div>
+                <p class="card-meta">Higher Education · 2024 – 2026</p>
+                <h3>Diploma in Business Information Technology (DBIT)</h3>
+                <p class="edu-place">Kabarak University · Nakuru, Kenya</p>
+              </div>
+              <span class="edu-status">Final Semester (2026)</span>
+            </div>
+            <p class="edu-desc">
+              Dual-discipline program bridging business management principles with software development, database administration, quantitative analysis, and network infrastructure.
+            </p>
+            <div class="coursework-block">
+              <p class="coursework-label">Core Areas of Study</p>
+              <ul class="coursework-list">
+                <li>Database Management</li>
+                <li>Desktop Application Programming</li>
+                <li>Computer Applications</li>
+                <li>Networking</li>
+                <li>Quantitative Techniques</li>
+                <li>Business Management</li>
+                <li>Business Law</li>
+                <li>Principles of Marketing</li>
+                <li>Data-Related Subjects</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="edu-card reveal">
+            <div class="edu-head">
+              <div>
+                <p class="card-meta">Secondary Education · Completed</p>
+                <h3>Kenya Certificate of Secondary Education (KCSE)</h3>
+                <p class="edu-place">Secondary School · Kenya</p>
+              </div>
+              <span class="edu-status">Completed</span>
+            </div>
+            <p class="edu-desc">
+              Completed secondary education in Kenya with a strong foundation in mathematics, sciences, humanities, and languages supporting university-level Information Technology studies.
+            </p>
+          </article>
+        </div>
+
+        <!-- Academic & Practical Coursework Experience -->
+        <h3 class="subsection-title reveal">Academic &amp; Laboratory Experience (2024 – 2026)</h3>
+        <div class="experience-list">
+          <article class="exp-item reveal">
+            <div class="exp-meta">
+              <span class="exp-period tabular">2024 – 2026</span>
+              <span class="exp-focus">Information Systems &amp; Digital Strategy</span>
+            </div>
+            <div class="exp-body">
+              <h4>Business Technology Projects</h4>
+              <p>Evaluated how organizations adopt digital systems to improve customer engagement, inventory tracking, and clerical automation for Kenyan SMEs.</p>
+            </div>
+          </article>
+
+          <article class="exp-item reveal">
+            <div class="exp-meta">
+              <span class="exp-period tabular">2024 – 2026</span>
+              <span class="exp-focus">Relational Modeling &amp; Querying</span>
+            </div>
+            <div class="exp-body">
+              <h4>Database &amp; SQL Practice</h4>
+              <p>Designed ER diagrams, normalized tables to 3NF, enforced primary/foreign key constraints, and authored multi-table SELECT, JOIN, and GROUP BY queries.</p>
+            </div>
+          </article>
+
+          <article class="exp-item reveal">
+            <div class="exp-meta">
+              <span class="exp-period tabular">2024 – 2026</span>
+              <span class="exp-focus">Software Programming &amp; GUI</span>
+            </div>
+            <div class="exp-body">
+              <h4>Desktop Application Development</h4>
+              <p>Built desktop record-management utilities in VB.NET focusing on modular forms, input sanitization, and reliable user event workflows.</p>
+            </div>
+          </article>
+
+          <article class="exp-item reveal">
+            <div class="exp-meta">
+              <span class="exp-period tabular">2024 – 2026</span>
+              <span class="exp-focus">Office Automation &amp; Computing</span>
+            </div>
+            <div class="exp-body">
+              <h4>Microsoft Office &amp; Business Applications</h4>
+              <p>Constructed automated Excel sheets using VLOOKUP and pivot tables, standardized Word reports, and relational Access databases.</p>
+            </div>
+          </article>
+
+          <article class="exp-item reveal">
+            <div class="exp-meta">
+              <span class="exp-period tabular">2024 – 2026</span>
+              <span class="exp-focus">Network Architecture</span>
+            </div>
+            <div class="exp-body">
+              <h4>Networking Fundamentals</h4>
+              <p>Calculated IPv4 subnets for departmental segmentation, mapped OSI and TCP/IP layers, and practiced switch/router troubleshooting checklists.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Continuous Learning & Certifications Placeholders -->
+        <h3 class="subsection-title reveal">Certifications &amp; Workshops</h3>
+        <div class="cert-grid reveal">
+          <div class="cert-card">
+            <p class="card-meta">Business Information Systems · Placeholder</p>
+            <h4>Certificate / Course 1</h4>
+            <p>Reserved for verified professional certification upon completion.</p>
+          </div>
+          <div class="cert-card">
+            <p class="card-meta">Database &amp; SQL Management · Placeholder</p>
+            <h4>Certificate / Course 2</h4>
+            <p>Reserved for verified technical credential documentation.</p>
+          </div>
+          <div class="cert-card">
+            <p class="card-meta">IT Support &amp; Networking · Placeholder</p>
+            <h4>Certificate / Course 3</h4>
+            <p>Reserved for verified industry certification upon issuance.</p>
+          </div>
+          <div class="cert-card">
+            <p class="card-meta">2025 – 2026 · Kabarak Seminar</p>
+            <h4>Workshop / Technical Training</h4>
+            <p>Academic seminars and practical professional development participation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2027 INDUSTRIAL ATTACHMENT SECTION
+         ===================================================================== -->
+    <section id="attachment" class="section section-light">
+      <div class="container">
+        <div class="attachment-banner reveal">
+          <div class="attachment-banner-grid">
+            <div class="attachment-copy">
+              <p class="hero-eyebrow">Industrial Attachment · 2027 Placement</p>
+              <h2 class="attachment-title">Seeking Industrial Attachment Opportunity — 2027</h2>
+              <blockquote class="attachment-quote">
+                "I am seeking an opportunity to gain practical industry experience where I can apply the knowledge gained through my Diploma in Business Information Technology while learning from experienced professionals."
+              </blockquote>
+              <p class="attachment-meta">
+                Availability: 2027 Academic Window · Duration: 8–12 Weeks (Full-Time) · Location: Across Kenya
+              </p>
+            </div>
+
+            <div class="attachment-actions">
+              <button id="attachmentInquireBtn" type="button" class="btn btn-gold">
+                Inquire About 2027 Placement
+              </button>
+              <button id="attachmentCvBtn" type="button" class="btn btn-glass">
+                Review CV Summary
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="attachment-details-grid reveal">
+          <div class="surface-card">
+            <h3>Target Attachment Departments</h3>
+            <ul class="clean-list">
+              <li>Software &amp; Web Application Support</li>
+              <li>Information Technology / ICT Helpdesk Support</li>
+              <li>Database Administration &amp; Data Management</li>
+              <li>Business Systems &amp; ERP Operations</li>
+              <li>Network Infrastructure &amp; Systems Maintenance</li>
+            </ul>
+          </div>
+
+          <div class="surface-card">
+            <h3>Attachment Placement Record (2027 Logbook)</h3>
+            <dl class="summary-list">
+              <div class="summary-row">
+                <dt>Status</dt>
+                <dd>Open to Placement Offers</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Target Division</dt>
+                <dd>ICT / Software / Business Systems</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Institution</dt>
+                <dd>Kabarak University DBIT</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Planned Deliverables</dt>
+                <dd>Technical Logbook &amp; Systems Contribution</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CONTACT SECTION (With Working Form Validation)
+         ===================================================================== -->
+    <section id="contact" class="section section-muted">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">Get In Touch</p>
+          <h2 class="section-title">Contact &amp; Placement Inquiries</h2>
+          <p class="section-subtitle">
+            Interested in discussing 2027 industrial attachment placements, software projects, or entry-level IT opportunities? Send a direct message below.
+          </p>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left Column: Direct Channels -->
+          <div class="contact-info-card reveal">
+            <h3>Direct Contact Channels</h3>
+
+            <div class="contact-channel-list">
+              <div class="contact-channel">
+                <span class="channel-label">Email Address</span>
+                <div class="channel-value-row">
+                  <a href="mailto:mukamiserah4@gmail.com" class="channel-link">mukamiserah4@gmail.com</a>
+                  <button id="copyEmailBtn" type="button" class="copy-btn" aria-label="Copy email address">
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <div class="contact-channel">
+                <span class="channel-label">Telephone (Placeholder)</span>
+                <p class="channel-value tabular">+254 7XX XXX XXX</p>
+                <p class="channel-note">Available upon formal request or interview scheduling</p>
+              </div>
+
+              <div class="contact-channel">
+                <span class="channel-label">Location &amp; Campus</span>
+                <p class="channel-value">Kabarak University, Nakuru, Kenya</p>
+                <p class="channel-note">Open to placements across Kenya or remote collaboration</p>
+              </div>
+            </div>
+
+            <div class="social-links-row">
+              <a href="https://linkedin.com/in/serah-mukami" target="_blank" rel="noopener noreferrer" class="social-link">
+                LinkedIn Profile
+              </a>
+              <a href="https://github.com/serahmukami" target="_blank" rel="noopener noreferrer" class="social-link">
+                GitHub Profile
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Validated Contact Form -->
+          <div class="contact-form-card reveal">
+            <h3>Send a Direct Message</h3>
+            <p class="form-intro">All fields marked with an asterisk (*) are required.</p>
+
+            <form id="contactForm" novalidate>
+              <div class="form-row-two">
+                <div class="form-field">
+                  <label for="contactName">Full Name *</label>
+                  <input
+                    id="contactName"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    placeholder="e.g. Jane Wanjiku / HR Manager"
+                    required
+                  />
+                  <span class="field-error" id="errorName" role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="contactEmail">Email Address *</label>
+                  <input
+                    id="contactEmail"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="e.g. hiring@company.co.ke"
+                    required
+                  />
+                  <span class="field-error" id="errorEmail" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="contactSubject">Subject / Purpose *</label>
+                <input
+                  id="contactSubject"
+                  name="subject"
+                  type="text"
+                  placeholder="e.g. 2027 Industrial Attachment Opportunity"
+                  required
+                />
+                <span class="field-error" id="errorSubject" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <div class="label-row">
+                  <label for="contactMessage">Message *</label>
+                  <span id="messageCharCount" class="char-count tabular">0 / 500</span>
+                </div>
+                <textarea
+                  id="contactMessage"
+                  name="message"
+                  rows="5"
+                  maxlength="500"
+                  placeholder="Share organization details, attachment window, or project inquiry..."
+                  required
+                ></textarea>
+                <span class="field-error" id="errorMessage" role="alert"></span>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" id="submitContactBtn" class="btn btn-primary">
+                  Send Message
+                </button>
+                <button type="button" id="mailtoFallbackBtn" class="text-action-btn">
+                  Launch Email App Instead
+                </button>
+              </div>
+            </form>
+
+            <!-- Form Submission Confirmation Box -->
+            <div id="formSuccessBox" class="form-success" hidden>
+              <h4>Message Validated &amp; Ready</h4>
+              <p>
+                Thank you, <span id="successSenderName"></span>. Your message has been prepared. You can open it directly in your email application to deliver it to <strong>mukamiserah4@gmail.com</strong>, or send another inquiry.
+              </p>
+              <div class="success-actions">
+                <button type="button" id="openEmailClientBtn" class="btn btn-primary btn-sm">
+                  Open in Email Client
+                </button>
+                <button type="button" id="resetFormBtn" class="btn btn-outline btn-sm">
+                  Send Another Message
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       FOOTER
+       ======================================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Serah Mukami</strong>
+        <span>Software Developer · Kabarak University DBIT</span>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#attachment">Attachment</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="footer-meta">
+        <span>&copy; 2026 Serah Mukami. All rights reserved.</span>
+        <a href="./cv/Serah_Mukami_CV.html" target="_blank" rel="noopener noreferrer" class="footer-cv-link">
+          Printable CV Document
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       BACK TO TOP BUTTON
+       ======================================================================= -->
+  <button
+    id="backToTopBtn"
+    type="button"
+    class="back-to-top"
+    aria-label="Back to top"
+    title="Back to top"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <!-- =======================================================================
+       PROJECT CASE STUDY MODAL
+       ======================================================================= -->
+  <div id="projectModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <p id="modalProjectMeta" class="card-meta"></p>
+          <h3 id="modalProjectTitle" class="modal-title"></h3>
+        </div>
+        <button id="closeProjectModal" type="button" class="modal-close" aria-label="Close project details">
+          &times;
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="modalProjectDesc" class="modal-lead"></p>
+        <div class="modal-section">
+          <h4>Business &amp; Technical Impact</h4>
+          <p id="modalProjectImpact"></p>
+        </div>
+        <div class="modal-section">
+          <h4>Key Features &amp; Deliverables</h4>
+          <ul id="modalProjectFeatures" class="clean-list"></ul>
+        </div>
+        <p id="modalProjectTags" class="project-tags"></p>
+      </div>
+      <div class="modal-footer">
+        <button id="modalProjectInquireBtn" type="button" class="btn btn-primary btn-sm">
+          Ask About This Project
+        </button>
+        <button id="modalProjectCloseBtn" type="button" class="btn btn-outline btn-sm">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       CV PREVIEW & DOWNLOAD MODAL
+       ======================================================================= -->
+  <div id="cvModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle" hidden>
+    <div class="modal-panel modal-panel-lg">
+      <div class="modal-header">
+        <div>
+          <p class="card-meta">Curriculum Vitae · 2026 / 2027</p>
+          <h3 id="cvModalTitle" class="modal-title">Serah Mukami — Software Developer CV</h3>
+        </div>
+        <button id="closeCvModal" type="button" class="modal-close" aria-label="Close CV preview">
+          &times;
+        </button>
+      </div>
+
+      <div class="modal-body cv-preview-sheet">
+        <div class="cv-preview-head">
+          <div>
+            <h4>SERAH MUKAMI</h4>
+            <p>Software Developer · Diploma in Business Information Technology (DBIT)</p>
+          </div>
+          <div class="cv-preview-contact">
+            <span>Kabarak University · Nakuru, Kenya</span>
+            <span>mukamiserah4@gmail.com</span>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h5>Professional Summary</h5>
+          <p>
+            Final-semester DBIT student at Kabarak University (2024–2026) with practical skills in VB.NET desktop development, HTML5/CSS3/JavaScript web interfaces, SQL &amp; Microsoft Access databases, Excel data analysis, and TCP/IP networking. Open to 2027 Industrial Attachment placements across Kenya.
+          </p>
+        </div>
+
+        <div class="modal-section">
+          <h5>Education</h5>
+          <p><strong>Diploma in Business Information Technology (DBIT)</strong> — Kabarak University (2024 – 2026, Final Semester)</p>
+          <p><strong>Kenya Certificate of Secondary Education (KCSE)</strong> — Completed</p>
+        </div>
+
+        <div class="modal-section">
+          <h5>Technical Competencies</h5>
+          <ul class="clean-list">
+            <li><strong>Software &amp; Web:</strong> VB.NET, Desktop Application Programming, HTML5, CSS3, Vanilla JavaScript, C Fundamentals</li>
+            <li><strong>Databases &amp; Data:</strong> SQL, 1NF–3NF Normalization, ER Modeling, Microsoft Access, Data Analysis &amp; Excel</li>
+            <li><strong>Infrastructure &amp; Systems:</strong> TCP/IP, IPv4 Subnetting (VLSM), LAN Topologies, Business Information Systems</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <a href="./cv/Serah_Mukami_CV.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+          Open Printable CV
+        </a>
+        <button id="downloadCvFileBtn" type="button" class="btn btn-gold btn-sm">
+          Download CV File
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback Toast -->
+  <div id="toastNotification" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Main JavaScript -->
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
